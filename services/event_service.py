@@ -37,10 +37,14 @@ class EventService:
         title = title.strip()
         if not title:
             raise ValueError("Název akce nesmí být prázdný.")
+        if len(title) > 100:
+            raise ValueError("Název akce může mít nejvýše 100 znaků.")
         if not 1 <= capacity <= 100:
             raise ValueError("Kapacita musí být mezi 1 a 100.")
         if starts_at.tzinfo is None:
             raise ValueError("Začátek akce musí obsahovat časovou zónu.")
+        if starts_at <= datetime.now().astimezone():
+            raise ValueError("Začátek akce musí být v budoucnosti.")
 
         connection = get_connection()
         try:

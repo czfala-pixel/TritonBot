@@ -49,6 +49,28 @@ class EventServiceTests(unittest.TestCase):
         self.assertEqual(event["target_role_id"], 99)
         self.assertIn(event_id, self.service.get_active_event_ids())
 
+    def test_create_event_rejects_title_longer_than_100_characters(self):
+        with self.assertRaises(ValueError):
+            self.service.create_event(
+                guild_id=1,
+                channel_id=2,
+                title="A" * 101,
+                starts_at=self.starts_at,
+                capacity=2,
+                created_by=10,
+            )
+
+    def test_create_event_rejects_start_in_the_past(self):
+        with self.assertRaises(ValueError):
+            self.service.create_event(
+                guild_id=1,
+                channel_id=2,
+                title="Prošlá akce",
+                starts_at=datetime.now().astimezone() - timedelta(minutes=1),
+                capacity=2,
+                created_by=10,
+            )
+
     def test_get_event_participants_returns_response_groups_in_order(self):
         event_id = self._create_event()
         self.service.set_participant_response(event_id, 22, "Hráč Možná", "maybe")

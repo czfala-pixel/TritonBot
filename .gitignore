@@ -9,6 +9,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .icons
+.gif
+.jpeg
 
 # Lokální databáze (pokud nechceš sdílet živá data uživatelů)
 *.sqlite

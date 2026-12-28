@@ -1,0 +1,16 @@
+# Tajné klíče a tokeny (nikdy nenahrávat na GitHub!)
+.env
+
+# Složky s nainstalovanými knihovnami (zabírají moc místa)
+node_modules/
+.venv/
+.skill_creator_venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.icons
+
+# Lokální databáze (pokud nechceš sdílet živá data uživatelů)
+*.sqlite
+*.sqlite3
+*.db

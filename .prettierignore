@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.venv/
+venv/
+__pycache__/
+
+.env
+.env.*
+*.sqlite
+*.db
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

@@ -1,0 +1,22 @@
+<slide id="blockers">
+  <background color="background"/>
+  <text x="60" y="42" width="1100" height="48" font="heading" size="34" color="body-text"><p>Hlavní blokátory před nasazením</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <shape type="rect" x="60" y="155" width="1160" height="90" fill="surface"/>
+  <shape type="rect" x="60" y="270" width="1160" height="90" fill="surface"/>
+  <shape type="rect" x="60" y="385" width="1160" height="90" fill="surface"/>
+  <shape type="rect" x="60" y="500" width="1160" height="90" fill="surface"/>
+  <text x="88" y="176" width="90" height="40" font="data" size="28" color="accent-text"><p>P1</p></text>
+  <text x="200" y="175" width="970" height="30" font="body" size="22" color="body-text"><p>Spuštění bota a ověření všech cogů na skutečném serveru</p></text>
+  <text x="200" y="211" width="970" height="24" font="caption" size="16" color="secondary-text"><p>main.py je nyní připravený; zbývá nasadit s platným tokenem</p></text>
+  <text x="88" y="291" width="90" height="40" font="data" size="28" color="accent-text"><p>P1</p></text>
+  <text x="200" y="290" width="970" height="30" font="body" size="22" color="body-text"><p>Discord oprávnění a privileged intent</p></text>
+  <text x="200" y="326" width="970" height="24" font="caption" size="16" color="secondary-text"><p>zejména Members Intent, role, kanály a mazání zpráv</p></text>
+  <text x="88" y="406" width="90" height="40" font="data" size="28" color="accent-text"><p>P1</p></text>
+  <text x="200" y="405" width="970" height="30" font="body" size="22" color="body-text"><p>TRITON-Lobby a Firebase v reálném provozu</p></text>
+  <text x="200" y="441" width="970" height="24" font="caption" size="16" color="secondary-text"><p>ověřit přístup, chybové stavy a konzistenci zápisu</p></text>
+  <text x="88" y="521" width="90" height="40" font="data" size="28" color="accent-text"><p>P2</p></text>
+  <text x="200" y="520" width="970" height="30" font="body" size="22" color="body-text"><p>Nové helper příkazy nejsou ještě implementované</p></text>
+  <text x="200" y="556" width="970" height="24" font="caption" size="16" color="secondary-text"><p>/postup je první priorita; /vybava a /drop následují</p></text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>04 / 08</p></text>
+</slide>

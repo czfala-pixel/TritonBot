@@ -3,6 +3,7 @@ from __future__ import annotations
 import discord
 
 from services.event_service import EventService
+from services.triton_service import TritonSyncService
 
 
 class EventView(discord.ui.View):
@@ -18,6 +19,7 @@ class EventView(discord.ui.View):
         super().__init__(timeout=None)
         self.event_id = event_id
         self.event_service = event_service or EventService()
+        self.triton_service = TritonSyncService()
 
         # Custom ID je unikátní pro každou akci. To je důležité hlavně při
         # registraci persistentních view po restartu bota.
@@ -50,11 +52,27 @@ class EventView(discord.ui.View):
             )
             return
 
+        event = self.event_service.get_event(self.event_id)
+        sync_ok = False
+        sync_message = ""
+        if event is not None:
+            sync_ok, sync_message = self.triton_service.sync_event_response(
+                guild_id=event["guild_id"],
+                discord_user_id=interaction.user.id,
+                starts_at=event["starts_at"],
+                response=response,
+            )
+
         # Po úspěšném zápisu se aktualizuje původní embed i view.
         await interaction.response.edit_message(
             embed=self.event_service.build_event_embed(self.event_id),
             view=self,
         )
+        if not sync_ok:
+            await interaction.followup.send(
+                f"Registrace na Discordu proběhla, ale TRITON-Lobby se neaktualizovalo.\n{sync_message}",
+                ephemeral=True,
+            )
 
     @discord.ui.button(
         label="Jdu",

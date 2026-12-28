@@ -1,0 +1,28 @@
+<slide id="done">
+  <background color="background"/>
+  <text x="60" y="42" width="900" height="48" font="heading" size="34" color="body-text"><p>Co už funguje</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <shape type="rect" x="60" y="145" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="670" y="145" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="60" y="275" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="670" y="275" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="60" y="405" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="670" y="405" width="550" height="105" fill="surface"/>
+  <shape type="rect" x="60" y="535" width="550" height="75" fill="surface"/>
+  <shape type="rect" x="670" y="535" width="550" height="75" fill="surface"/>
+  <text x="84" y="168" width="500" height="32" font="body" size="22" color="body-text"><p>01  SQLite databáze</p></text>
+  <text x="84" y="207" width="500" height="28" font="caption" size="16" color="secondary-text"><p>schéma, události, docházka a propojení</p></text>
+  <text x="694" y="168" width="500" height="32" font="body" size="22" color="body-text"><p>02  Akce a připomínky</p></text>
+  <text x="694" y="207" width="500" height="28" font="caption" size="16" color="secondary-text"><p>účast, kapacita, tlačítka a reminder tasky</p></text>
+  <text x="84" y="298" width="500" height="32" font="body" size="22" color="body-text"><p>03  Event timery</p></text>
+  <text x="84" y="337" width="500" height="28" font="caption" size="16" color="secondary-text"><p>rozpis více dnů a automatické zprávy</p></text>
+  <text x="694" y="298" width="500" height="32" font="body" size="22" color="body-text"><p>04  Herní helpery</p></text>
+  <text x="694" y="337" width="500" height="28" font="caption" size="16" color="secondary-text"><p>/pomoc a /pomoc-hledat s diakritikou</p></text>
+  <text x="84" y="428" width="500" height="32" font="body" size="22" color="body-text"><p>05  Evidence členů</p></text>
+  <text x="84" y="467" width="500" height="28" font="caption" size="16" color="secondary-text"><p>poplatky, dovolené a docházka</p></text>
+  <text x="694" y="428" width="500" height="32" font="body" size="22" color="body-text"><p>06  Uvítání serveru</p></text>
+  <text x="694" y="467" width="500" height="28" font="caption" size="16" color="secondary-text"><p>nastavení kanálu a role nováčka</p></text>
+  <text x="84" y="558" width="500" height="28" font="body" size="20" color="body-text"><p>07  TRITON-Lobby integrace</p></text>
+  <text x="694" y="558" width="500" height="28" font="body" size="20" color="body-text"><p>08  Dokumentace a testy</p></text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>02 / 08</p></text>
+</slide>

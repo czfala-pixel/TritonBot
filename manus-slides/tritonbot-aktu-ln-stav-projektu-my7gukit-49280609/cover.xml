@@ -1,0 +1,9 @@
+<slide id="cover">
+  <background color="background"/>
+  <shape type="rect" x="0" y="0" width="1280" height="120" fill="primary"/>
+  <shape type="rect" x="60" y="120" width="1160" height="2" fill="divider"/>
+  <text x="60" y="285" width="1000" height="90" font="display" size="54" color="primary"><p>TritonBot: aktuální stav projektu</p></text>
+  <text x="60" y="395" width="900" height="42" font="body" size="24" color="body-text"><p>Administrátorský přehled připravenosti, rizik a dalšího postupu</p></text>
+  <text x="60" y="475" width="900" height="28" font="caption" size="16" color="secondary-text"><p>Metin2 Stellaria · TritonBot · prosinec 2026</p></text>
+  <text x="60" y="650" width="500" height="24" font="code" size="16" color="secondary-text"><p>STAV PROJEKTU / INTERNÍ PŘEHLED</p></text>
+</slide>

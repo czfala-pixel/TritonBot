@@ -1,0 +1,22 @@
+<slide id="tests">
+  <background color="background"/>
+  <text x="60" y="42" width="900" height="48" font="heading" size="34" color="body-text"><p>Co je ověřené lokálně</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <shape type="rect" x="60" y="150" width="1160" height="92" fill="surface"/>
+  <shape type="rect" x="60" y="270" width="1160" height="92" fill="surface"/>
+  <shape type="rect" x="60" y="390" width="1160" height="92" fill="surface"/>
+  <shape type="rect" x="60" y="510" width="1160" height="92" fill="surface"/>
+  <text x="88" y="178" width="210" height="44" font="data" size="32" color="accent-text"><p>37 / 37</p></text>
+  <text x="330" y="175" width="820" height="30" font="body" size="22" color="body-text"><p>Unittest testy prošly bez chyby</p></text>
+  <text x="330" y="211" width="820" height="24" font="caption" size="16" color="secondary-text"><p>služba, databáze, helpery, eventy a vyhledávání</p></text>
+  <text x="88" y="298" width="210" height="44" font="data" size="32" color="accent-text"><p>OK</p></text>
+  <text x="330" y="295" width="820" height="30" font="body" size="22" color="body-text"><p>compileall bez syntax errorů</p></text>
+  <text x="330" y="331" width="820" height="24" font="caption" size="16" color="secondary-text"><p>cogy a services lze zkompilovat</p></text>
+  <text x="88" y="418" width="210" height="44" font="data" size="32" color="accent-text"><p>2 varianty</p></text>
+  <text x="330" y="415" width="820" height="30" font="body" size="22" color="body-text"><p>Vyhledávání funguje s diakritikou i bez ní</p></text>
+  <text x="330" y="451" width="820" height="24" font="caption" size="16" color="secondary-text"><p>„tezeni“ i „těžení“ najde stejný výsledek</p></text>
+  <text x="88" y="538" width="210" height="44" font="data" size="32" color="accent-text"><p>11 témat</p></text>
+  <text x="330" y="535" width="820" height="30" font="body" size="22" color="body-text"><p>Game guide má připravenou datovou sadu</p></text>
+  <text x="330" y="571" width="820" height="24" font="caption" size="16" color="secondary-text"><p>zbývá ověření odpovědí přímo v Discord klientovi</p></text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>03 / 08</p></text>
+</slide>

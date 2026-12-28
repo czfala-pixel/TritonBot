@@ -1,0 +1,21 @@
+<slide id="risks">
+  <background color="background"/>
+  <text x="60" y="42" width="1100" height="48" font="heading" size="34" color="body-text"><p>Rizika a rozhodnutí administrátorů</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <shape type="rect" x="60" y="150" width="1160" height="70" fill="surface"/>
+  <shape type="rect" x="60" y="240" width="1160" height="70" fill="surface"/>
+  <shape type="rect" x="60" y="330" width="1160" height="70" fill="surface"/>
+  <shape type="rect" x="60" y="420" width="1160" height="70" fill="surface"/>
+  <shape type="rect" x="60" y="510" width="1160" height="70" fill="surface"/>
+  <text x="84" y="172" width="230" height="28" font="body" size="20" color="body-text"><p>Oprávnění bota</p></text>
+  <text x="350" y="172" width="820" height="28" font="caption" size="16" color="secondary-text"><p>Rozhodnout: testovací kanály a minimální role</p></text>
+  <text x="84" y="262" width="230" height="28" font="body" size="20" color="body-text"><p>Časové zóny</p></text>
+  <text x="350" y="262" width="820" height="28" font="caption" size="16" color="secondary-text"><p>Potvrdit lokální čas serveru pro eventy a remindery</p></text>
+  <text x="84" y="352" width="230" height="28" font="body" size="20" color="body-text"><p>Firebase přístup</p></text>
+  <text x="350" y="352" width="820" height="28" font="caption" size="16" color="secondary-text"><p>Ověřit pravidla, zálohy a chování při výpadku</p></text>
+  <text x="84" y="442" width="230" height="28" font="body" size="20" color="body-text"><p>Zdrojová data helperů</p></text>
+  <text x="350" y="442" width="820" height="28" font="caption" size="16" color="secondary-text"><p>Určit vlastníka aktualizací Google tabulky</p></text>
+  <text x="84" y="532" width="230" height="28" font="body" size="20" color="body-text"><p>Údržba po nasazení</p></text>
+  <text x="350" y="532" width="820" height="28" font="caption" size="16" color="secondary-text"><p>Stanovit postup pro incidenty, zálohy a release</p></text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>06 / 08</p></text>
+</slide>

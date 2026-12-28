@@ -1,0 +1,17 @@
+<slide id="next">
+  <background color="background"/>
+  <text x="60" y="42" width="1000" height="48" font="heading" size="34" color="body-text"><p>Nejbližší kroky</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <text x="80" y="160" width="1100" height="42" font="body" size="22" color="body-text"><p>1  Spustit `main.py` s testovacím tokenem a ověřit načtení šesti cogů.</p></text>
+  <text x="80" y="225" width="1100" height="42" font="body" size="22" color="body-text"><p>2  Projít checklist oprávnění a příkazů na testovacím Discordu.</p></text>
+  <text x="80" y="290" width="1100" height="42" font="body" size="22" color="body-text"><p>3  Implementovat `/postup` podle schválených milníků.</p></text>
+  <text x="80" y="355" width="1100" height="42" font="body" size="22" color="body-text"><p>4  Ověřit Firebase/TRITON integraci včetně chybových stavů.</p></text>
+  <text x="80" y="420" width="1100" height="42" font="body" size="22" color="body-text"><p>5  Dodat `/vybava` a následně `/drop` s ověřenými daty.</p></text>
+  <text x="80" y="485" width="1100" height="42" font="body" size="22" color="body-text"><p>6  Nastavit zálohy, monitoring a pravidelný release postup.</p></text>
+  <shape type="rect" x="60" y="565" width="1160" height="70" fill="primary"/>
+  <text x="84" y="575" width="1110" height="52" font="body" size="18" color="background">
+    <p>Hotovo = bot se spustí, příkazy se synchronizují, testovací server projde checklistem</p>
+    <p>a tajné hodnoty zůstanou mimo repozitář.</p>
+  </text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>07 / 08</p></text>
+</slide>

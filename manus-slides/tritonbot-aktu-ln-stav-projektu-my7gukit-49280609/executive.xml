@@ -1,0 +1,23 @@
+<slide id="executive">
+  <background color="background"/>
+  <text x="60" y="42" width="900" height="48" font="heading" size="34" color="body-text"><p>Shrnutí v číslech</p></text>
+  <shape type="rect" x="60" y="108" width="1160" height="2" fill="divider"/>
+  <shape type="rect" x="60" y="160" width="260" height="250" fill="surface"/>
+  <shape type="rect" x="350" y="160" width="260" height="250" fill="surface"/>
+  <shape type="rect" x="640" y="160" width="260" height="250" fill="surface"/>
+  <shape type="rect" x="930" y="160" width="290" height="250" fill="surface"/>
+  <text x="84" y="192" width="210" height="68" font="data" size="44" color="accent-text"><p>65 %</p></text>
+  <text x="84" y="285" width="210" height="54" font="body" size="22" color="body-text"><p>celkový stav</p></text>
+  <text x="84" y="350" width="210" height="38" font="caption" size="16" color="secondary-text"><p>funkční základ existuje</p></text>
+  <text x="374" y="192" width="210" height="68" font="data" size="44" color="accent-text"><p>70 %</p></text>
+  <text x="374" y="285" width="210" height="54" font="body" size="22" color="body-text"><p>implementace</p></text>
+  <text x="374" y="350" width="210" height="38" font="caption" size="16" color="secondary-text"><p>hlavní cogy hotové</p></text>
+  <text x="664" y="192" width="210" height="68" font="data" size="44" color="accent-text"><p>37 / 37</p></text>
+  <text x="664" y="285" width="210" height="54" font="body" size="22" color="body-text"><p>lokální testy</p></text>
+  <text x="664" y="350" width="210" height="38" font="caption" size="16" color="secondary-text"><p>unittest prochází</p></text>
+  <text x="954" y="192" width="240" height="68" font="data" size="44" color="accent-text"><p>10–20 %</p></text>
+  <text x="954" y="285" width="240" height="54" font="body" size="22" color="body-text"><p>reálný Discord</p></text>
+  <text x="954" y="350" width="240" height="38" font="caption" size="16" color="secondary-text"><p>čeká na serverové ověření</p></text>
+  <text x="60" y="600" width="1100" height="42" font="body" size="22" color="body-text"><p>Hlavní mezera není v lokálním kódu, ale v provozním ověření, nasazení a datovém dotažení.</p></text>
+  <text x="60" y="660" width="500" height="24" font="caption" size="16" color="secondary-text"><p>01 / 08</p></text>
+</slide>

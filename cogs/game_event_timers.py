@@ -7,7 +7,11 @@ from discord import app_commands
 from discord.ext import commands, tasks
 
 from database.connection import get_connection
-from services.game_event_schedule import WEEKLY_SCHEDULE, ScheduledGameEvent
+from services.game_event_schedule import (
+    WEEKLY_SCHEDULE,
+    ScheduledGameEvent,
+    get_upcoming_events,
+)
 from services.game_event_timer_service import (
     GameEventTimerConfig,
     GameEventTimerService,
@@ -142,10 +146,14 @@ class GameEventTimersCog(commands.Cog):
         if not events:
             embed.description = "Rozpis eventů je prázdný."
         else:
-            embed.description = "\n".join(
-                f"`{event.start_time}–{event.end_time}` — {event.title}"
-                for event in events
-            )
+            lines = []
+            for event in events:
+                day_offset = (event.weekday - now.weekday()) % 7
+                day_label = "dnes" if day_offset == 0 else f"za {day_offset} d."
+                lines.append(
+                    f"`{day_label}, {event.start_time}–{event.end_time}` — {event.title}"
+                )
+            embed.description = "\n".join(lines)
         await interaction.response.send_message(embed=embed)
 
     @app_commands.command(

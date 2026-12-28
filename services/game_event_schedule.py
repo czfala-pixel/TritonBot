@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -125,15 +126,43 @@ _RAW_SCHEDULE: dict[int, tuple[tuple[str, str, str], ...]] = {
 
 def _minutes(value: str) -> int:
     hours, minutes = value.split(":")
+    if not 0 <= int(hours) <= 23 or not 0 <= int(minutes) <= 59:
+        raise ValueError(f"Neplatný čas eventu: {value}")
     return int(hours) * 60 + int(minutes)
 
 
 def get_weekly_schedule() -> tuple[ScheduledGameEvent, ...]:
-    return tuple(
+    schedule = tuple(
         ScheduledGameEvent(day, _minutes(start), _minutes(end), title)
         for day, events in _RAW_SCHEDULE.items()
         for start, end, title in events
     )
+    for event in schedule:
+        if event.end_minute <= event.start_minute:
+            raise ValueError(f"Konec eventu musí být po začátku: {event.title}")
+    return schedule
+
+
+def get_upcoming_events(
+    now: datetime, limit: int = 10
+) -> tuple[ScheduledGameEvent, ...]:
+    """Vrátí nejbližší eventy včetně eventů z dalších dnů."""
+    if limit < 1:
+        return ()
+
+    current_minute = now.hour * 60 + now.minute
+    upcoming: list[tuple[int, int, ScheduledGameEvent]] = []
+    for day_offset in range(7):
+        weekday = (now.weekday() + day_offset) % 7
+        for index, event in enumerate(WEEKLY_SCHEDULE):
+            if event.weekday != weekday:
+                continue
+            if day_offset == 0 and event.start_minute < current_minute:
+                continue
+            upcoming.append((day_offset, index, event))
+
+    upcoming.sort(key=lambda item: (item[0], item[2].start_minute, item[1]))
+    return tuple(event for _, _, event in upcoming[:limit])
 
 
 WEEKLY_SCHEDULE = get_weekly_schedule()

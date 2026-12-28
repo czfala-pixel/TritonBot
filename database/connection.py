@@ -115,12 +115,23 @@ CREATE TABLE IF NOT EXISTS vacations (
     CHECK (ends_on >= starts_on)
 );
 
+CREATE TABLE IF NOT EXISTS triton_member_links (
+    guild_id INTEGER NOT NULL,
+    discord_user_id INTEGER NOT NULL,
+    triton_name TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (guild_id, discord_user_id),
+    UNIQUE (guild_id, triton_name)
+);
+
 CREATE INDEX IF NOT EXISTS idx_events_status_starts_at ON events(status, starts_at);
 CREATE INDEX IF NOT EXISTS idx_event_participants_event_response ON event_participants(event_id, response);
 CREATE INDEX IF NOT EXISTS idx_event_participants_user ON event_participants(user_id);
 CREATE INDEX IF NOT EXISTS idx_attendance_guild_user ON attendance_records(guild_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_fees_guild_period ON guild_fees(guild_id, period);
 CREATE INDEX IF NOT EXISTS idx_vacations_active ON vacations(guild_id, user_id, starts_on, ends_on);
+CREATE INDEX IF NOT EXISTS idx_triton_member_links_name ON triton_member_links(guild_id, triton_name);
 """
 
 

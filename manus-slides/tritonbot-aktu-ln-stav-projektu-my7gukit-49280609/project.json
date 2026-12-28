@@ -1,0 +1,140 @@
+{
+  "id": "tritonbot-aktu-ln-stav-projektu-my7gukit-49280609",
+  "title": "TritonBot — aktuální stav projektu",
+  "designType": "deck",
+  "resourceUri": "manus-resource://manus-slides/deck/tritonbot-aktu-ln-stav-projektu-my7gukit-49280609",
+  "widgetUri": "manus-widget://manus-slides/studio/deck/tritonbot-aktu-ln-stav-projektu-my7gukit-49280609",
+  "versionId": "v-my7h1r7s-548fe7e9",
+  "projectDir": "C:\\Users\\czfal\\Documents\\discord_bot\\manus-slides\\tritonbot-aktu-ln-stav-projektu-my7gukit-49280609",
+  "activeFile": "next.xml",
+  "files": [
+    {
+      "path": "design.xml",
+      "mimeType": "text/xml",
+      "title": "design.xml",
+      "content": "<design lang=\"cs\">\n  <size width=\"1280\" height=\"720\"></size>\n  <color name=\"primary\" value=\"#304C59\"/>\n  <color name=\"body-text\" value=\"#1C2326\"/>\n  <color name=\"secondary-text\" value=\"#5B6B73\"/>\n  <color name=\"background\" value=\"#F4F7F6\"/>\n  <color name=\"surface\" value=\"#E6ECEA\"/>\n  <color name=\"accent\" value=\"#C3955E\"/>\n  <color name=\"accent-text\" value=\"#886133\"/>\n  <color name=\"divider\" value=\"#D1D8DB\"/>\n  <color name=\"chart-primary\" value=\"#304C59\"/>\n  <color name=\"chart-secondary\" value=\"#A2B5BC\"/>\n  <color name=\"chart-secondary-text\" value=\"#546B74\"/>\n  <font name=\"display\" family=\"IBM Plex Serif\" size=\"64\"/>\n  <font name=\"heading\" family=\"IBM Plex Serif\" size=\"36\"/>\n  <font name=\"body\" family=\"IBM Plex Sans\" size=\"22\"/>\n  <font name=\"data\" family=\"IBM Plex Sans\" size=\"44\"/>\n  <font name=\"caption\" family=\"IBM Plex Sans\" size=\"16\"/>\n  <font name=\"code\" family=\"JetBrains Mono\" size=\"18\"/>\n</design>"
+    },
+    {
+      "path": "cover.xml",
+      "mimeType": "text/xml",
+      "title": "cover.xml",
+      "content": "<slide id=\"cover\">\n  <background color=\"background\"/>\n  <shape type=\"rect\" x=\"0\" y=\"0\" width=\"1280\" height=\"120\" fill=\"primary\"/>\n  <shape type=\"rect\" x=\"60\" y=\"120\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <text x=\"60\" y=\"285\" width=\"1000\" height=\"90\" font=\"display\" size=\"54\" color=\"primary\"><p>TritonBot: aktuální stav projektu</p></text>\n  <text x=\"60\" y=\"395\" width=\"900\" height=\"42\" font=\"body\" size=\"24\" color=\"body-text\"><p>Administrátorský přehled připravenosti, rizik a dalšího postupu</p></text>\n  <text x=\"60\" y=\"475\" width=\"900\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Metin2 Stellaria · TritonBot · prosinec 2026</p></text>\n  <text x=\"60\" y=\"650\" width=\"500\" height=\"24\" font=\"code\" size=\"16\" color=\"secondary-text\"><p>STAV PROJEKTU / INTERNÍ PŘEHLED</p></text>\n</slide>"
+    },
+    {
+      "path": "executive.xml",
+      "mimeType": "text/xml",
+      "title": "executive.xml",
+      "content": "<slide id=\"executive\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"900\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Shrnutí v číslech</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"160\" width=\"260\" height=\"250\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"350\" y=\"160\" width=\"260\" height=\"250\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"640\" y=\"160\" width=\"260\" height=\"250\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"930\" y=\"160\" width=\"290\" height=\"250\" fill=\"surface\"/>\n  <text x=\"84\" y=\"192\" width=\"210\" height=\"68\" font=\"data\" size=\"44\" color=\"accent-text\"><p>65 %</p></text>\n  <text x=\"84\" y=\"285\" width=\"210\" height=\"54\" font=\"body\" size=\"22\" color=\"body-text\"><p>celkový stav</p></text>\n  <text x=\"84\" y=\"350\" width=\"210\" height=\"38\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>funkční základ existuje</p></text>\n  <text x=\"374\" y=\"192\" width=\"210\" height=\"68\" font=\"data\" size=\"44\" color=\"accent-text\"><p>70 %</p></text>\n  <text x=\"374\" y=\"285\" width=\"210\" height=\"54\" font=\"body\" size=\"22\" color=\"body-text\"><p>implementace</p></text>\n  <text x=\"374\" y=\"350\" width=\"210\" height=\"38\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>hlavní cogy hotové</p></text>\n  <text x=\"664\" y=\"192\" width=\"210\" height=\"68\" font=\"data\" size=\"44\" color=\"accent-text\"><p>37 / 37</p></text>\n  <text x=\"664\" y=\"285\" width=\"210\" height=\"54\" font=\"body\" size=\"22\" color=\"body-text\"><p>lokální testy</p></text>\n  <text x=\"664\" y=\"350\" width=\"210\" height=\"38\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>unittest prochází</p></text>\n  <text x=\"954\" y=\"192\" width=\"240\" height=\"68\" font=\"data\" size=\"44\" color=\"accent-text\"><p>10–20 %</p></text>\n  <text x=\"954\" y=\"285\" width=\"240\" height=\"54\" font=\"body\" size=\"22\" color=\"body-text\"><p>reálný Discord</p></text>\n  <text x=\"954\" y=\"350\" width=\"240\" height=\"38\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>čeká na serverové ověření</p></text>\n  <text x=\"60\" y=\"600\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>Hlavní mezera není v lokálním kódu, ale v provozním ověření, nasazení a datovém dotažení.</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>01 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "done.xml",
+      "mimeType": "text/xml",
+      "title": "done.xml",
+      "content": "<slide id=\"done\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"900\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Co už funguje</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"145\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"670\" y=\"145\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"275\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"670\" y=\"275\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"405\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"670\" y=\"405\" width=\"550\" height=\"105\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"535\" width=\"550\" height=\"75\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"670\" y=\"535\" width=\"550\" height=\"75\" fill=\"surface\"/>\n  <text x=\"84\" y=\"168\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>01  SQLite databáze</p></text>\n  <text x=\"84\" y=\"207\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>schéma, události, docházka a propojení</p></text>\n  <text x=\"694\" y=\"168\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>02  Akce a připomínky</p></text>\n  <text x=\"694\" y=\"207\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>účast, kapacita, tlačítka a reminder tasky</p></text>\n  <text x=\"84\" y=\"298\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>03  Event timery</p></text>\n  <text x=\"84\" y=\"337\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>rozpis více dnů a automatické zprávy</p></text>\n  <text x=\"694\" y=\"298\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>04  Herní helpery</p></text>\n  <text x=\"694\" y=\"337\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>/pomoc a /pomoc-hledat s diakritikou</p></text>\n  <text x=\"84\" y=\"428\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>05  Evidence členů</p></text>\n  <text x=\"84\" y=\"467\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>poplatky, dovolené a docházka</p></text>\n  <text x=\"694\" y=\"428\" width=\"500\" height=\"32\" font=\"body\" size=\"22\" color=\"body-text\"><p>06  Uvítání serveru</p></text>\n  <text x=\"694\" y=\"467\" width=\"500\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>nastavení kanálu a role nováčka</p></text>\n  <text x=\"84\" y=\"558\" width=\"500\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>07  TRITON-Lobby integrace</p></text>\n  <text x=\"694\" y=\"558\" width=\"500\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>08  Dokumentace a testy</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>02 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "tests.xml",
+      "mimeType": "text/xml",
+      "title": "tests.xml",
+      "content": "<slide id=\"tests\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"900\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Co je ověřené lokálně</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"150\" width=\"1160\" height=\"92\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"270\" width=\"1160\" height=\"92\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"390\" width=\"1160\" height=\"92\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"510\" width=\"1160\" height=\"92\" fill=\"surface\"/>\n  <text x=\"88\" y=\"178\" width=\"210\" height=\"44\" font=\"data\" size=\"32\" color=\"accent-text\"><p>37 / 37</p></text>\n  <text x=\"330\" y=\"175\" width=\"820\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Unittest testy prošly bez chyby</p></text>\n  <text x=\"330\" y=\"211\" width=\"820\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>služba, databáze, helpery, eventy a vyhledávání</p></text>\n  <text x=\"88\" y=\"298\" width=\"210\" height=\"44\" font=\"data\" size=\"32\" color=\"accent-text\"><p>OK</p></text>\n  <text x=\"330\" y=\"295\" width=\"820\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>compileall bez syntax errorů</p></text>\n  <text x=\"330\" y=\"331\" width=\"820\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>cogy a services lze zkompilovat</p></text>\n  <text x=\"88\" y=\"418\" width=\"210\" height=\"44\" font=\"data\" size=\"32\" color=\"accent-text\"><p>2 varianty</p></text>\n  <text x=\"330\" y=\"415\" width=\"820\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Vyhledávání funguje s diakritikou i bez ní</p></text>\n  <text x=\"330\" y=\"451\" width=\"820\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>„tezeni“ i „těžení“ najde stejný výsledek</p></text>\n  <text x=\"88\" y=\"538\" width=\"210\" height=\"44\" font=\"data\" size=\"32\" color=\"accent-text\"><p>11 témat</p></text>\n  <text x=\"330\" y=\"535\" width=\"820\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Game guide má připravenou datovou sadu</p></text>\n  <text x=\"330\" y=\"571\" width=\"820\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>zbývá ověření odpovědí přímo v Discord klientovi</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>03 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "blockers.xml",
+      "mimeType": "text/xml",
+      "title": "blockers.xml",
+      "content": "<slide id=\"blockers\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"1100\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Hlavní blokátory před nasazením</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"155\" width=\"1160\" height=\"90\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"270\" width=\"1160\" height=\"90\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"385\" width=\"1160\" height=\"90\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"500\" width=\"1160\" height=\"90\" fill=\"surface\"/>\n  <text x=\"88\" y=\"176\" width=\"90\" height=\"40\" font=\"data\" size=\"28\" color=\"accent-text\"><p>P1</p></text>\n  <text x=\"200\" y=\"175\" width=\"970\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Spuštění bota a ověření všech cogů na skutečném serveru</p></text>\n  <text x=\"200\" y=\"211\" width=\"970\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>main.py je nyní připravený; zbývá nasadit s platným tokenem</p></text>\n  <text x=\"88\" y=\"291\" width=\"90\" height=\"40\" font=\"data\" size=\"28\" color=\"accent-text\"><p>P1</p></text>\n  <text x=\"200\" y=\"290\" width=\"970\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Discord oprávnění a privileged intent</p></text>\n  <text x=\"200\" y=\"326\" width=\"970\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>zejména Members Intent, role, kanály a mazání zpráv</p></text>\n  <text x=\"88\" y=\"406\" width=\"90\" height=\"40\" font=\"data\" size=\"28\" color=\"accent-text\"><p>P1</p></text>\n  <text x=\"200\" y=\"405\" width=\"970\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>TRITON-Lobby a Firebase v reálném provozu</p></text>\n  <text x=\"200\" y=\"441\" width=\"970\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>ověřit přístup, chybové stavy a konzistenci zápisu</p></text>\n  <text x=\"88\" y=\"521\" width=\"90\" height=\"40\" font=\"data\" size=\"28\" color=\"accent-text\"><p>P2</p></text>\n  <text x=\"200\" y=\"520\" width=\"970\" height=\"30\" font=\"body\" size=\"22\" color=\"body-text\"><p>Nové helper příkazy nejsou ještě implementované</p></text>\n  <text x=\"200\" y=\"556\" width=\"970\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>/postup je první priorita; /vybava a /drop následují</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>04 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "roadmap.xml",
+      "mimeType": "text/xml",
+      "title": "roadmap.xml",
+      "content": "<slide id=\"roadmap\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"1000\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Plán dokončení zbývajících 35 %</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"170\" width=\"210\" height=\"145\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"285\" y=\"170\" width=\"210\" height=\"145\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"510\" y=\"170\" width=\"210\" height=\"145\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"735\" y=\"170\" width=\"210\" height=\"145\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"960\" y=\"170\" width=\"260\" height=\"145\" fill=\"surface\"/>\n  <text x=\"80\" y=\"194\" width=\"170\" height=\"34\" font=\"data\" size=\"28\" color=\"accent-text\"><p>4–6 h</p></text>\n  <text x=\"80\" y=\"241\" width=\"170\" height=\"48\" font=\"body\" size=\"19\" color=\"body-text\"><p>nasazení</p></text>\n  <text x=\"305\" y=\"194\" width=\"170\" height=\"34\" font=\"data\" size=\"28\" color=\"accent-text\"><p>5–8 h</p></text>\n  <text x=\"305\" y=\"241\" width=\"170\" height=\"48\" font=\"body\" size=\"19\" color=\"body-text\"><p>reálný Discord test</p></text>\n  <text x=\"530\" y=\"194\" width=\"170\" height=\"34\" font=\"data\" size=\"28\" color=\"accent-text\"><p>3–5 h</p></text>\n  <text x=\"530\" y=\"241\" width=\"170\" height=\"48\" font=\"body\" size=\"19\" color=\"body-text\"><p>/postup</p></text>\n  <text x=\"755\" y=\"194\" width=\"170\" height=\"34\" font=\"data\" size=\"28\" color=\"accent-text\"><p>4–6 h</p></text>\n  <text x=\"755\" y=\"241\" width=\"170\" height=\"48\" font=\"body\" size=\"19\" color=\"body-text\"><p>/vybava</p></text>\n  <text x=\"980\" y=\"194\" width=\"210\" height=\"34\" font=\"data\" size=\"28\" color=\"accent-text\"><p>14–24 h</p></text>\n  <text x=\"980\" y=\"241\" width=\"210\" height=\"48\" font=\"body\" size=\"19\" color=\"body-text\"><p>TRITON + /drop</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"385\" width=\"1160\" height=\"125\" fill=\"primary\"/>\n  <text x=\"90\" y=\"412\" width=\"250\" height=\"38\" font=\"body\" size=\"22\" color=\"background\"><p>První provozní verze</p></text>\n  <text x=\"90\" y=\"456\" width=\"1050\" height=\"34\" font=\"data\" size=\"32\" color=\"background\"><p>12–19 hodin práce po etapu /postup</p></text>\n  <text x=\"60\" y=\"560\" width=\"1100\" height=\"50\" font=\"body\" size=\"22\" color=\"body-text\"><p>Celé dotažení zbývajících 35 %: přibližně 30–49 hodin čistého pracovního času.</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>05 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "risks.xml",
+      "mimeType": "text/xml",
+      "title": "risks.xml",
+      "content": "<slide id=\"risks\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"1100\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Rizika a rozhodnutí administrátorů</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <shape type=\"rect\" x=\"60\" y=\"150\" width=\"1160\" height=\"70\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"240\" width=\"1160\" height=\"70\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"330\" width=\"1160\" height=\"70\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"420\" width=\"1160\" height=\"70\" fill=\"surface\"/>\n  <shape type=\"rect\" x=\"60\" y=\"510\" width=\"1160\" height=\"70\" fill=\"surface\"/>\n  <text x=\"84\" y=\"172\" width=\"230\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>Oprávnění bota</p></text>\n  <text x=\"350\" y=\"172\" width=\"820\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Rozhodnout: testovací kanály a minimální role</p></text>\n  <text x=\"84\" y=\"262\" width=\"230\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>Časové zóny</p></text>\n  <text x=\"350\" y=\"262\" width=\"820\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Potvrdit lokální čas serveru pro eventy a remindery</p></text>\n  <text x=\"84\" y=\"352\" width=\"230\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>Firebase přístup</p></text>\n  <text x=\"350\" y=\"352\" width=\"820\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Ověřit pravidla, zálohy a chování při výpadku</p></text>\n  <text x=\"84\" y=\"442\" width=\"230\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>Zdrojová data helperů</p></text>\n  <text x=\"350\" y=\"442\" width=\"820\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Určit vlastníka aktualizací Google tabulky</p></text>\n  <text x=\"84\" y=\"532\" width=\"230\" height=\"28\" font=\"body\" size=\"20\" color=\"body-text\"><p>Údržba po nasazení</p></text>\n  <text x=\"350\" y=\"532\" width=\"820\" height=\"28\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>Stanovit postup pro incidenty, zálohy a release</p></text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>06 / 08</p></text>\n</slide>"
+    },
+    {
+      "path": "next.xml",
+      "mimeType": "text/xml",
+      "title": "next.xml",
+      "content": "<slide id=\"next\">\n  <background color=\"background\"/>\n  <text x=\"60\" y=\"42\" width=\"1000\" height=\"48\" font=\"heading\" size=\"34\" color=\"body-text\"><p>Nejbližší kroky</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"108\" width=\"1160\" height=\"2\" fill=\"divider\"/>\n  <text x=\"80\" y=\"160\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>1  Spustit `main.py` s testovacím tokenem a ověřit načtení šesti cogů.</p></text>\n  <text x=\"80\" y=\"225\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>2  Projít checklist oprávnění a příkazů na testovacím Discordu.</p></text>\n  <text x=\"80\" y=\"290\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>3  Implementovat `/postup` podle schválených milníků.</p></text>\n  <text x=\"80\" y=\"355\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>4  Ověřit Firebase/TRITON integraci včetně chybových stavů.</p></text>\n  <text x=\"80\" y=\"420\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>5  Dodat `/vybava` a následně `/drop` s ověřenými daty.</p></text>\n  <text x=\"80\" y=\"485\" width=\"1100\" height=\"42\" font=\"body\" size=\"22\" color=\"body-text\"><p>6  Nastavit zálohy, monitoring a pravidelný release postup.</p></text>\n  <shape type=\"rect\" x=\"60\" y=\"565\" width=\"1160\" height=\"70\" fill=\"primary\"/>\n  <text x=\"84\" y=\"575\" width=\"1110\" height=\"52\" font=\"body\" size=\"18\" color=\"background\">\n    <p>Hotovo = bot se spustí, příkazy se synchronizují, testovací server projde checklistem</p>\n    <p>a tajné hodnoty zůstanou mimo repozitář.</p>\n  </text>\n  <text x=\"60\" y=\"660\" width=\"500\" height=\"24\" font=\"caption\" size=\"16\" color=\"secondary-text\"><p>07 / 08</p></text>\n</slide>"
+    }
+  ],
+  "scaffolds": [],
+  "viewState": {
+    "mode": "preview",
+    "zoom": 1,
+    "slide_ids": [
+      "cover",
+      "executive",
+      "done",
+      "tests",
+      "blockers",
+      "roadmap",
+      "risks",
+      "next"
+    ],
+    "outline": [
+      {
+        "id": "cover",
+        "title": "TritonBot: aktuální stav projektu",
+        "summary": "Administrátorský přehled stavu projektu, hotových částí, hlavních blokátorů a plánu dokončení. [titulní slide s krátkým podtitulem]",
+        "state": "edited"
+      },
+      {
+        "id": "executive",
+        "title": "Shrnutí v číslech",
+        "summary": "Celkový stav projektu je přibližně 65 %, implementované hlavní funkce 70 %, lokální testy 85 % a ověření na reálném Discordu 10–20 %. [4 KPI čísla s krátkým vysvětlením]",
+        "state": "edited"
+      },
+      {
+        "id": "done",
+        "title": "Co už funguje",
+        "summary": "Přehled hotových modulů: SQLite, akce, připomínky, event timery, evidence členů, uvítání, TRITON integrace a herní helpery. [8 oblastí, každá s jednou stručnou poznámkou]",
+        "state": "edited"
+      },
+      {
+        "id": "tests",
+        "title": "Co je ověřené lokálně",
+        "summary": "Všech 37 unittest testů prošlo, compileall je bez chyby, helper vyhledávání funguje s diakritikou i bez ní a nový GameGuideCog lze importovat. [4 ověřené body]",
+        "state": "edited"
+      },
+      {
+        "id": "blockers",
+        "title": "Hlavní blokátory před nasazením",
+        "summary": "Největší nedostatky: chybí main.py nebo bot.py, standardní seznam závislostí, synchronizace cogů při startu a kompletní test na reálném Discord serveru. [4 blokátory s prioritou P1]",
+        "state": "edited"
+      },
+      {
+        "id": "roadmap",
+        "title": "Plán dokončení zbývajících 35 %",
+        "summary": "Časový plán v pořadí: spuštění a závislosti, reálné Discord testy, /postup, /vybava, akce a TRITON, potom /drop a další rozšíření. [časová osa 5 etap]",
+        "state": "edited"
+      },
+      {
+        "id": "risks",
+        "title": "Rizika a rozhodnutí administrátorů",
+        "summary": "Rizika se týkají oprávnění, časových zón, mazání zpráv, Firebase přístupu, zdrojových dat a údržby helperů. [6 rizik s doporučeným rozhodnutím]",
+        "state": "edited"
+      },
+      {
+        "id": "next",
+        "title": "Nejbližší kroky",
+        "summary": "Doporučené pořadí na nejbližší práci: main.py, requirements.txt, testovací server, implementace /postup, reálné ověření a následně /vybava. [6 kroků a kritérium připravenosti]",
+        "state": "edited"
+      }
+    ],
+    "generate_mode": "pptx",
+    "isPptxSlides": true,
+    "canvas_size": [
+      1280,
+      720
+    ],
+    "deck_topic": "report"
+  },
+  "createdAt": "2026-12-28T16:02:52.901Z",
+  "updatedAt": "2026-12-28T16:08:28.760Z"
+}

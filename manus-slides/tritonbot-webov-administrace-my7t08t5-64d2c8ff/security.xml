@@ -1,0 +1,30 @@
+<slide id="security">
+  <background color="page-background"/>
+  <image x="0" y="0" width="480" height="720" src="C:/Users/czfal/Documents/discord_bot/manus-slides/tritonbot-webov-administrace-my7t08t5-64d2c8ff/assets/generated/security-lock-5338f2214753.png" fit="cover"/>
+
+  <text x="540" y="80" width="680" height="56" font="heading" size="40" color="primary"><p><strong>Přístup a bezpečnost</strong></p></text>
+  <shape type="line" x="540" y="140" width="680" height="0" stroke="primary" stroke-width="2"/>
+
+  <text x="540" y="166" width="40" height="40" font="data" size="28" color="primary"><p>01</p></text>
+  <text x="592" y="166" width="628" height="32" font="body" size="22" color="primary"><p><strong>Přihlášení jménem a heslem</strong></p></text>
+  <text x="592" y="198" width="628" height="26" font="body" size="18" color="secondary-text"><p>POST /api/login, údaje pouze v env souboru služby.</p></text>
+
+  <text x="540" y="258" width="40" height="40" font="data" size="28" color="primary"><p>02</p></text>
+  <text x="592" y="258" width="628" height="32" font="body" size="22" color="primary"><p><strong>Podepsaná session</strong></p></text>
+  <text x="592" y="290" width="628" height="26" font="body" size="18" color="secondary-text"><p>HMAC-SHA256, platnost 8 hodin, secret alespoň 24 znaků.</p></text>
+
+  <text x="540" y="350" width="40" height="40" font="data" size="28" color="primary"><p>03</p></text>
+  <text x="592" y="350" width="628" height="32" font="body" size="22" color="primary"><p><strong>Cookie HttpOnly a SameSite</strong></p></text>
+  <text x="592" y="382" width="628" height="26" font="body" size="18" color="secondary-text"><p>JavaScript se k session cookie nedostane.</p></text>
+
+  <text x="540" y="442" width="40" height="40" font="data" size="28" color="primary"><p>04</p></text>
+  <text x="592" y="442" width="628" height="32" font="body" size="22" color="primary"><p><strong>Bind jen na localhost</strong></p></text>
+  <text x="592" y="474" width="628" height="26" font="body" size="18" color="secondary-text"><p>Port 8080 není vystaven do internetu.</p></text>
+
+  <text x="540" y="534" width="40" height="40" font="data" size="28" color="primary"><p>05</p></text>
+  <text x="592" y="534" width="628" height="32" font="body" size="22" color="primary"><p><strong>HTTPS reverse proxy</strong></p></text>
+  <text x="592" y="566" width="628" height="26" font="body" size="18" color="secondary-text"><p>nginx s TLS pro vzdálený přístup mimo VPS.</p></text>
+
+  <text x="592" y="676" width="380" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+  <text x="1180" y="676" width="40" height="22" font="caption" size="14" color="secondary-text" align="right"><p>4</p></text>
+</slide>

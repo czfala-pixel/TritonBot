@@ -1,0 +1,29 @@
+<slide id="validation">
+  <background color="page-background"/>
+  <image x="748" y="65" width="472" height="590" src="C:/Users/czfal/Documents/discord_bot/manus-slides/tritonbot-webov-administrace-my7t08t5-64d2c8ff/assets/generated/validation-lights-70b06e0d339f.png" fit="cover"/>
+
+  <text x="60" y="80" width="620" height="56" font="heading" size="40" color="primary"><p><strong>Ověření a stav</strong></p></text>
+  <shape type="line" x="60" y="140" width="600" height="0" stroke="primary" stroke-width="2"/>
+
+  <text x="60" y="166" width="300" height="32" font="body" size="22" color="primary"><p><strong>compileall</strong></p></text>
+  <text x="60" y="198" width="300" height="26" font="body" size="18" color="secondary-text"><p>Kompilace všech modulů</p></text>
+  <text x="430" y="164" width="120" height="40" font="data" size="32" color="primary"><p>PASS</p></text>
+  <shape type="line" x="60" y="236" width="600" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="252" width="300" height="32" font="body" size="22" color="primary"><p><strong>49 unittestů</strong></p></text>
+  <text x="60" y="284" width="300" height="26" font="body" size="18" color="secondary-text"><p>Unit a integrační testy</p></text>
+  <text x="430" y="250" width="120" height="40" font="data" size="32" color="primary"><p>PASS</p></text>
+  <shape type="line" x="60" y="322" width="600" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="338" width="300" height="32" font="body" size="22" color="primary"><p><strong>HTTP smoke test</strong></p></text>
+  <text x="60" y="370" width="300" height="26" font="body" size="18" color="secondary-text"><p>Login, session, summary, health</p></text>
+  <text x="430" y="336" width="120" height="40" font="data" size="32" color="primary"><p>PASS</p></text>
+  <shape type="line" x="60" y="408" width="600" height="0" stroke="divider" stroke-width="1"/>
+
+  <shape type="rect" x="60" y="440" width="600" height="180" fill="card-surface"/>
+  <shape type="rect" x="60" y="440" width="5" height="180" fill="accent"/>
+  <text x="92" y="464" width="540" height="30" font="body" size="22" color="accent-text"><p><strong>Zbývá ověřit</strong></p></text>
+  <text x="92" y="500" width="540" height="100" font="body" size="20" color="body-text" line-height="1.45"><p>Reálný deploy na VPS a chování systemd restartů zatím neproběhly, bash skripty čekají na Linux.</p></text>
+
+  <text x="60" y="676" width="400" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+</slide>

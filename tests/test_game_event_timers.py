@@ -50,12 +50,42 @@ class GameEventTimerTests(unittest.TestCase):
     def test_matching_phase(self):
         event = WEEKLY_SCHEDULE[0]
         config = GameEventTimerConfig(1, 123, True, 15, 7)
-        self.assertEqual(GameEventTimersCog._matching_phase(event, event.start_minute, config), "start")
         self.assertEqual(
-            GameEventTimersCog._matching_phase(event, event.start_minute - 15, config),
+            GameEventTimersCog._matching_phase(
+                event, event.start_minute, config, current_weekday=event.weekday
+            ),
+            "start",
+        )
+        self.assertEqual(
+            GameEventTimersCog._matching_phase(
+                event,
+                event.start_minute - 15,
+                config,
+                current_weekday=event.weekday,
+            ),
             "before",
         )
-        self.assertIsNone(GameEventTimersCog._matching_phase(event, event.start_minute + 1, config))
+        self.assertIsNone(
+            GameEventTimersCog._matching_phase(
+                event,
+                event.start_minute + 1,
+                config,
+                current_weekday=event.weekday,
+            )
+        )
+
+    def test_matching_phase_ignores_event_from_another_weekday(self):
+        event = WEEKLY_SCHEDULE[0]
+        config = GameEventTimerConfig(1, 123, True, 15, 7)
+
+        self.assertIsNone(
+            GameEventTimersCog._matching_phase(
+                event,
+                event.start_minute,
+                config,
+                current_weekday=(event.weekday + 1) % 7,
+            )
+        )
 
     def test_upcoming_events_continue_to_following_days(self):
         now = datetime(2026, 12, 28, 23, 59)  # pondělí, po posledním eventu dne

@@ -1,0 +1,17 @@
+<design lang="cs">
+  <size width="1280" height="720"></size>
+  <color name="primary" value="#0C4A7A"/>
+  <color name="body-text" value="#15232F"/>
+  <color name="secondary-text" value="#4A5D6E"/>
+  <color name="page-background" value="#F1F6F8"/>
+  <color name="card-surface" value="#E5EBED"/>
+  <color name="divider" value="#D0DCE2"/>
+  <color name="accent" value="#DA6D5D"/>
+  <color name="accent-text" value="#B93C2A"/>
+  <font name="display" family="IBM Plex Serif" size="64"/>
+  <font name="heading" family="IBM Plex Serif" size="40"/>
+  <font name="body" family="IBM Plex Sans" size="24"/>
+  <font name="data" family="IBM Plex Sans" size="32"/>
+  <font name="caption" family="IBM Plex Sans" size="16"/>
+  <font name="code" family="JetBrains Mono" size="18"/>
+</design>

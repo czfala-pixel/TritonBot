@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TritonBot Admin</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111a2d; --panel2:#17233b; --text:#e7edf8; --muted:#91a0ba; --accent:#6ea8fe; --good:#54d38a; --warn:#ffc857; --danger:#ff6b7a; }
+    * { box-sizing:border-box; } body { margin:0; background:linear-gradient(145deg,#0b1120,#101a31); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+    .wrap { max-width:1240px; margin:0 auto; padding:28px 18px 48px; } .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; }
+    h1,h2,h3 { margin:0 0 8px; } h1 { font-size:28px; } h2 { font-size:19px; } .muted { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0; } .card { background:rgba(17,26,45,.94); border:1px solid #243453; border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+    .metric { font-size:31px; font-weight:750; margin-top:7px; } .layout { display:grid; grid-template-columns:1.4fr .9fr; gap:16px; } table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:11px 8px; border-bottom:1px solid #253553; vertical-align:top; } th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+    button,input,select { border-radius:9px; border:1px solid #324667; background:#0d172a; color:var(--text); padding:9px 11px; font:inherit; } button { cursor:pointer; background:#1d65c1; border:0; font-weight:650; } button.secondary { background:#263550; } button.danger { background:#9d3047; } button:hover { filter:brightness(1.12); }
+    .actions { display:flex; gap:7px; flex-wrap:wrap; } .pill { display:inline-block; padding:3px 8px; border-radius:999px; background:#263550; font-size:12px; } .pill.good { color:#071d12; background:var(--good); } .pill.warn { color:#241b03; background:var(--warn); } .pill.bad { color:#26070d; background:var(--danger); }
+    .login { max-width:420px; margin:12vh auto; } label { display:block; color:var(--muted); font-size:13px; margin:12px 0 5px; } input { width:100%; } .notice { padding:11px 13px; border-radius:9px; background:#192944; margin:10px 0; } .hidden { display:none !important; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); } .layout { grid-template-columns:1fr; } } @media (max-width:560px) { .grid { grid-template-columns:1fr; } .top { align-items:flex-start; flex-direction:column; } th:nth-child(2),td:nth-child(2) { display:none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section id="loginView" class="login card">
+      <h1>TritonBot Admin</h1><p class="muted">Přihlášení do lokální administrace.</p>
+      <div id="loginError" class="notice hidden"></div>
+      <label for="username">Uživatel</label><input id="username" value="admin" autocomplete="username" />
+      <label for="password">Heslo</label><input id="password" type="password" autocomplete="current-password" />
+      <button style="margin-top:16px;width:100%" onclick="login()">Přihlásit</button>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="top"><div><h1>TritonBot Admin</h1><div class="muted">Lokální správa stejného VPS jako Discord bot</div></div><div class="actions"><button class="secondary" onclick="loadAll()">Obnovit</button><button class="secondary" onclick="logout()">Odhlásit</button></div></div>
+      <div id="notice" class="notice hidden"></div>
+      <div class="grid">
+        <div class="card"><div class="muted">Aktivní akce</div><div id="mEvents" class="metric">—</div></div>
+        <div class="card"><div class="muted">Účastníci</div><div id="mParticipants" class="metric">—</div></div>
+        <div class="card"><div class="muted">Aktivní timery</div><div id="mTimers" class="metric">—</div></div>
+        <div class="card"><div class="muted">Timer doručení</div><div id="mDeliveries" class="metric">—</div></div>
+      </div>
+      <div class="layout">
+        <section class="card"><div class="top"><h2>Akce</h2><select id="eventFilter" onchange="loadEvents()"><option value="">Všechny stavy</option><option value="active">Aktivní</option><option value="cancelled">Zrušené</option><option value="finished">Ukončené</option></select></div><div style="overflow:auto"><table><thead><tr><th>Akce</th><th>Server / kanál</th><th>Začátek</th><th>Stav</th><th>Akce</th></tr></thead><tbody id="eventsBody"></tbody></table></div></section>
+        <section class="card"><h2>Provoz</h2><div id="healthBox" class="notice">Načítám…</div><div class="actions"><button onclick="runBackup()">Vytvořit SQLite zálohu</button></div><h2 style="margin-top:24px">Timery</h2><div id="timersBox" class="muted">Načítám…</div></section>
+      </div>
+    </section>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+let csrfToken = null;
+async function api(path, options={}) { const headers={'Content-Type':'application/json',...(options.headers||{})}; if(csrfToken && options.method && options.method!=='GET') headers['X-CSRF-Token']=csrfToken; const r=await fetch(path,{...options,headers}); const data=await r.json().catch(()=>({})); if(r.status===401){csrfToken=null;showLogin();throw Error('Přihlášení vypršelo.')} if(!r.ok) throw Error(data.detail||'Požadavek selhal'); if(data.csrf_token) csrfToken=data.csrf_token; return data; }
+function showLogin(){ $('loginView').classList.remove('hidden'); $('appView').classList.add('hidden'); }
+function showApp(){ $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); loadAll(); }
+function message(text, bad=false){ $('notice').textContent=text; $('notice').classList.remove('hidden'); $('notice').style.borderColor=bad?'#9d3047':'#2d9d67'; setTimeout(()=> $('notice').classList.add('hidden'),5000); }
+async function login(){ try{const data=await api('/api/login',{method:'POST',body:JSON.stringify({username:$('username').value,password:$('password').value})});csrfToken=data.csrf_token;showApp();}catch(e){$('loginError').textContent=e.message;$('loginError').classList.remove('hidden');} }
+async function logout(){await api('/api/logout',{method:'POST'});csrfToken=null;showLogin();}
+async function loadAll(){try{const s=await api('/api/summary');$('mEvents').textContent=s.active_events;$('mParticipants').textContent=s.participants;$('mTimers').textContent=s.timer_configs;$('mDeliveries').textContent=s.delivery_records;await Promise.all([loadEvents(),loadHealth(),loadTimers()]);}catch(e){message(e.message,true)}}
+async function loadEvents(){try{const f=$('eventFilter').value;const data=await api('/api/events'+(f?'?status_filter='+encodeURIComponent(f):''));$('eventsBody').innerHTML=data.map(e=>`<tr><td><strong>${esc(e.title)}</strong><br><span class="muted">ID ${e.id} · ${e.going_count}/${e.capacity} účastníků</span></td><td>${e.guild_id}<br>${e.channel_id}</td><td>${formatDate(e.starts_at)}</td><td>${pill(e.status)}</td><td><div class="actions">${e.status==='active'?`<button class="secondary" onclick="cancelEvent(${e.id})">Zrušit</button>`:''}<button class="danger" onclick="deleteEvent(${e.id})">Smazat</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Žádné akce.</td></tr>';}catch(e){message(e.message,true)}}
+async function cancelEvent(id){if(!confirm('Opravdu zrušit tuto akci? Historie účastníků zůstane zachovaná.'))return;try{await api(`/api/events/${id}/cancel`,{method:'POST'});message('Akce byla zrušena.');loadAll();}catch(e){message(e.message,true)}}
+async function deleteEvent(id){if(!confirm('Trvale smazat akci včetně účastníků a reminderů?'))return;try{await api(`/api/events/${id}`,{method:'DELETE'});message('Akce byla smazána.');loadAll();}catch(e){message(e.message,true)}}
+async function loadHealth(){try{const h=await api('/api/health');$('healthBox').innerHTML=`<span class="pill good">HEALTHY</span><br><span class="muted">SQLite: ${esc(h.database.integrity)}<br>Kontrola: ${formatDate(h.checked_at)}</span>`}catch(e){$('healthBox').innerHTML=`<span class="pill bad">CHYBA</span><br>${esc(e.message)}`}}
+async function loadTimers(){try{const t=await api('/api/timers');$('timersBox').innerHTML=t.length?t.map(x=>`<div class="notice"><strong>Guild ${x.guild_id}</strong><br>${x.enabled?'aktivní':'vypnutý'} · kanál ${x.channel_id}<br><span class="muted">předstih ${x.notify_before_minutes} min · úklid ${x.cleanup_after_days} dní</span></div>`).join(''):'<span class="muted">Žádná konfigurace timerů.</span>'}catch(e){$('timersBox').textContent=e.message}}
+async function runBackup(){try{const r=await api('/api/backup',{method:'POST'});message(r.message)}catch(e){message(e.message,true)}}
+function pill(v){const c=v==='active'?'good':(v==='cancelled'?'bad':'warn');return `<span class="pill ${c}">${esc(v)}</span>`} function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))} function formatDate(v){try{return new Date(v).toLocaleString('cs-CZ')}catch{return v}}
+(async()=>{try{const s=await api('/api/session');csrfToken=s.csrf_token;s.authenticated?showApp():showLogin()}catch{showLogin()}})();
+</script>
+</body>
+</html>

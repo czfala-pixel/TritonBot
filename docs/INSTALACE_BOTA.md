@@ -1,5 +1,7 @@
 # Instalace a spuštění Discord bota
 
+Pro zkušební deploy se SQLite použij také `deploy/DEPLOY_SQLITE.md` a vyplň `deploy/TESTOVACI_DEPLOY_CHECKLIST.md`. SQLite databáze se vytváří v `data/discord_bot.sqlite3`; před restartem nebo aktualizací ji zálohuj skriptem `deploy/backup_sqlite.py`.
+
 ## 1. Co je potřeba
 
 Připrav server s Pythonem 3.11 nebo novějším, Git nebo ZIP kopii projektu, Discord aplikaci s botem a přístup do testovacího Discord serveru.
@@ -99,13 +101,21 @@ Databázi můžeš ručně inicializovat také takto:
 python -m database.connection
 ```
 
-## 7. Spuštění bota
+## 7. Spuštění bota a webové administrace
 
 ```bash
 python main.py
 ```
 
 Po úspěšném startu se v logu zobrazí načtené cogy, počet synchronizovaných slash příkazů a účet, pod kterým je bot online.
+
+Webová administrace se spouští odděleně:
+
+```bash
+./deploy/run_admin.sh
+```
+
+Při lokálním provozu otevři `http://127.0.0.1:8080`. Administrace sdílí SQLite databázi s botem a poskytuje přehled akcí, účastníků, timerů, health check, ruční zálohu a bezpečné zrušení nebo smazání akce. Kompletní popis je v `deploy/ADMIN_WEB.md`.
 
 Očekávané cogy:
 

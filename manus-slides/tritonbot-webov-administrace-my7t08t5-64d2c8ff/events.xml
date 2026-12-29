@@ -1,0 +1,35 @@
+<slide id="events">
+  <background color="page-background"/>
+  <text x="60" y="44" width="900" height="56" font="heading" size="40" color="primary"><p><strong>Správa akcí</strong></p></text>
+  <shape type="line" x="60" y="112" width="1160" height="0" stroke="primary" stroke-width="2"/>
+  <text x="60" y="130" width="1000" height="30" font="body" size="22" color="secondary-text"><p>Pět operací, které dřív vyžadovaly příkaz v chatu.</p></text>
+
+  <text x="60" y="172" width="50" height="40" font="data" size="28" color="primary"><p>01</p></text>
+  <text x="130" y="172" width="300" height="32" font="body" size="24" color="primary"><p><strong>Seznam a filtr</strong></p></text>
+  <text x="450" y="174" width="770" height="28" font="body" size="20" color="body-text"><p>GET /api/events vrací akce s datem, stavem a počtem účastníků.</p></text>
+  <shape type="line" x="60" y="240" width="1160" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="252" width="50" height="40" font="data" size="28" color="primary"><p>02</p></text>
+  <text x="130" y="252" width="300" height="32" font="body" size="24" color="primary"><p><strong>Počty účastníků</strong></p></text>
+  <text x="450" y="254" width="770" height="28" font="body" size="20" color="body-text"><p>Agregace z event_participants, bez načítání celé historie do prohlížeče.</p></text>
+  <shape type="line" x="60" y="320" width="1160" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="332" width="50" height="40" font="data" size="28" color="primary"><p>03</p></text>
+  <text x="130" y="332" width="300" height="32" font="body" size="24" color="primary"><p><strong>Detail akce</strong></p></text>
+  <text x="450" y="334" width="770" height="28" font="body" size="20" color="body-text"><p>GET /api/events/{id} ukáže termín, místo a seznam přihlášených.</p></text>
+  <shape type="line" x="60" y="400" width="1160" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="412" width="50" height="40" font="data" size="28" color="primary"><p>04</p></text>
+  <text x="130" y="412" width="300" height="32" font="body" size="24" color="primary"><p><strong>Zrušení akce</strong></p></text>
+  <text x="450" y="414" width="770" height="28" font="body" size="20" color="body-text"><p>Akce zůstane v historii, změní se pouze stav a přestane se připomínat.</p></text>
+  <shape type="line" x="60" y="480" width="1160" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="492" width="50" height="40" font="data" size="28" color="primary"><p>05</p></text>
+  <text x="130" y="492" width="300" height="32" font="body" size="24" color="primary"><p><strong>Trvalé smazání</strong></p></text>
+  <text x="450" y="494" width="770" height="28" font="body" size="20" color="body-text"><p>DELETE s potvrzením v rozhraní, nevratná operace pro duplicity.</p></text>
+  <shape type="line" x="60" y="560" width="1160" height="0" stroke="divider" stroke-width="1"/>
+
+  <text x="60" y="600" width="1160" height="26" font="caption" size="16" color="secondary-text"><p>Zrušení je výchozí volba; smazání slouží jen pro testovací a duplicitní akce.</p></text>
+  <text x="60" y="676" width="400" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+  <text x="1180" y="676" width="40" height="22" font="caption" size="14" color="secondary-text" align="right"><p>6</p></text>
+</slide>

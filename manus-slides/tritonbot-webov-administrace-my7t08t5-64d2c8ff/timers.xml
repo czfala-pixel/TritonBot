@@ -1,0 +1,44 @@
+<slide id="timers">
+  <background color="page-background"/>
+  <text x="60" y="44" width="900" height="56" font="heading" size="40" color="primary"><p><strong>Timery a SQLite</strong></p></text>
+  <shape type="line" x="60" y="112" width="1160" height="0" stroke="primary" stroke-width="2"/>
+  <text x="60" y="130" width="1000" height="30" font="body" size="22" color="secondary-text"><p>Připomínky zůstávají v coge game_event_timers, web je jen spravuje.</p></text>
+
+  <text x="60" y="172" width="40" height="40" font="data" size="28" color="primary"><p>01</p></text>
+  <text x="110" y="172" width="560" height="32" font="body" size="22" color="primary"><p><strong>Konfigurace kanálu</strong></p></text>
+  <text x="110" y="204" width="560" height="26" font="body" size="18" color="secondary-text"><p>game_event_timer_configs určuje, kam se připomínka odešle.</p></text>
+
+  <text x="60" y="252" width="40" height="40" font="data" size="28" color="primary"><p>02</p></text>
+  <text x="110" y="252" width="560" height="32" font="body" size="22" color="primary"><p><strong>Předstih a vypnutí</strong></p></text>
+  <text x="110" y="284" width="560" height="26" font="body" size="18" color="secondary-text"><p>Počet minut před akcí, POST /api/timers/{guild_id}/disable.</p></text>
+
+  <text x="60" y="332" width="40" height="40" font="data" size="28" color="primary"><p>03</p></text>
+  <text x="110" y="332" width="560" height="32" font="body" size="22" color="primary"><p><strong>Deduplikace doručení</strong></p></text>
+  <text x="110" y="364" width="560" height="26" font="body" size="18" color="secondary-text"><p>Stejná připomínka se po restartu neodešle dvakrát.</p></text>
+
+  <text x="60" y="412" width="40" height="40" font="data" size="28" color="primary"><p>04</p></text>
+  <text x="110" y="412" width="560" height="32" font="body" size="22" color="primary"><p><strong>Historie doručení</strong></p></text>
+  <text x="110" y="444" width="560" height="26" font="body" size="18" color="secondary-text"><p>game_event_timer_deliveries drží čas odeslání i výsledek.</p></text>
+
+  <text x="60" y="492" width="40" height="40" font="data" size="28" color="primary"><p>05</p></text>
+  <text x="110" y="492" width="560" height="32" font="body" size="22" color="primary"><p><strong>Integrita před akcí</strong></p></text>
+  <text x="110" y="524" width="560" height="26" font="body" size="18" color="secondary-text"><p>integrity_check běží v health endpointu i před zálohou.</p></text>
+
+  <shape type="rect" x="720" y="170" width="500" height="440" fill="card-surface"/>
+  <shape type="rect" x="720" y="170" width="5" height="440" fill="accent"/>
+  <text x="752" y="196" width="440" height="30" font="body" size="20" color="primary"><p><strong>Klíč doručení</strong></p></text>
+  <text x="752" y="238" width="440" height="330" font="code" size="17" color="body-text" line-height="1.55">
+    <p>SELECT event_id, kind,</p>
+    <p>       sent_at</p>
+    <p>  FROM game_event_timer_</p>
+    <p>       deliveries</p>
+    <p> WHERE event_id = ?</p>
+    <p>   AND kind = ?;</p>
+    <p> </p>
+    <p>-- záznam existuje</p>
+    <p>-- = už odesláno</p>
+  </text>
+
+  <text x="60" y="676" width="400" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+  <text x="1180" y="676" width="40" height="22" font="caption" size="14" color="secondary-text" align="right"><p>7</p></text>
+</slide>

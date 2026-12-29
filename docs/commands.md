@@ -1,5 +1,29 @@
 # Příkazy Discord bota
 
+## Tlačítkový panel
+
+### `/panel`
+
+Odešle centrální zprávu s kategoriemi pro nejčastější funkce bota. Panel je persistentní a jeho hlavní tlačítka fungují i po restartu bota.
+
+- **Akce** otevře podpanel s přehledem nadcházejících akcí a formulářem pro vytvoření akce. Nová akce následně obsahuje tlačítka `Jdu`, `Možná` a `Nejdu`.
+- **Eventy** otevře dnešní a nejbližší herní rozpis.
+- **Moje údaje** zobrazí vlastní přehled docházky, poplatků a dovolené a umožní nastavit dovolenou.
+- **Herní nápověda** nabídne témata přes rozbalovací seznam nebo vyhledávací formulář.
+- **Administrace** zobrazí administrátorské příkazy; citlivé operace zůstávají chráněné slash příkazy.
+
+Při více než pěti nadcházejících akcích se seznam zobrazí po stránkách pomocí tlačítek **Předchozí** a **Další**. Tlačítko **Vytvořit akci** otevírá modální formulář pro název, začátek a kapacitu.
+
+Hlavní panel a registrační tlačítka u aktivních akcí jsou persistentní. Po restartu se hlavní panel registruje při načtení cogu a tlačítka existujících aktivních akcí se obnoví z databáze.
+
+Panel odešli například příkazem:
+
+```text
+/panel
+```
+
+Odpovědi z tlačítek jsou soukromé pro uživatele, který na tlačítko klikl. Administrátorské nastavení timerů, evidence a správa existujících akcí zůstávají dostupné přes slash příkazy.
+
 ## Evidence docházky a cechovních poplatků
 
 ### `/dochazka`

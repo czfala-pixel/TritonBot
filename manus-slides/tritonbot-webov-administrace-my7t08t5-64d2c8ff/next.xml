@@ -1,0 +1,45 @@
+<slide id="next">
+  <background color="page-background"/>
+  <text x="60" y="44" width="900" height="56" font="heading" size="40" color="primary"><p><strong>Další rozvoj administrace</strong></p></text>
+  <shape type="line" x="60" y="112" width="1160" height="0" stroke="primary" stroke-width="2"/>
+  <text x="60" y="130" width="1000" height="30" font="body" size="22" color="secondary-text"><p>Šest kroků seřazených od nejbližšího přínosu.</p></text>
+
+  <shape type="rect" x="60" y="172" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="60" y="172" width="5" height="130" fill="accent"/>
+  <text x="92" y="192" width="500" height="36" font="data" size="28" color="primary"><p>01</p></text>
+  <text x="92" y="232" width="500" height="30" font="body" size="22" color="primary"><p><strong>Editace akcí</strong></p></text>
+  <text x="92" y="264" width="500" height="26" font="body" size="18" color="secondary-text"><p>Změna termínu a místa přímo z webu.</p></text>
+
+  <shape type="rect" x="660" y="172" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="660" y="172" width="5" height="130" fill="accent"/>
+  <text x="692" y="192" width="500" height="36" font="data" size="28" color="primary"><p>02</p></text>
+  <text x="692" y="232" width="500" height="30" font="body" size="22" color="primary"><p><strong>Docházka a poplatky</strong></p></text>
+  <text x="692" y="264" width="500" height="26" font="body" size="18" color="secondary-text"><p>attendance_records, guild_fees, dovolené.</p></text>
+
+  <shape type="rect" x="60" y="322" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="60" y="322" width="5" height="130" fill="accent"/>
+  <text x="92" y="342" width="500" height="36" font="data" size="28" color="primary"><p>03</p></text>
+  <text x="92" y="382" width="500" height="30" font="body" size="22" color="primary"><p><strong>Audit log</strong></p></text>
+  <text x="92" y="414" width="500" height="26" font="body" size="18" color="secondary-text"><p>Kdo, kdy a co změnil, v nové tabulce.</p></text>
+
+  <shape type="rect" x="660" y="322" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="660" y="322" width="5" height="130" fill="accent"/>
+  <text x="692" y="342" width="500" height="36" font="data" size="28" color="primary"><p>04</p></text>
+  <text x="692" y="382" width="500" height="30" font="body" size="22" color="primary"><p><strong>CSV export</strong></p></text>
+  <text x="692" y="414" width="500" height="26" font="body" size="18" color="secondary-text"><p>Historie akcí a statistiky do tabulek.</p></text>
+
+  <shape type="rect" x="60" y="472" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="60" y="472" width="5" height="130" fill="accent"/>
+  <text x="92" y="492" width="500" height="36" font="data" size="28" color="primary"><p>05</p></text>
+  <text x="92" y="532" width="500" height="30" font="body" size="22" color="primary"><p><strong>Role administrátorů</strong></p></text>
+  <text x="92" y="564" width="500" height="26" font="body" size="18" color="secondary-text"><p>Více účtů a oprávnění čtení či zápis.</p></text>
+
+  <shape type="rect" x="660" y="472" width="560" height="130" fill="card-surface"/>
+  <shape type="rect" x="660" y="472" width="5" height="130" fill="accent"/>
+  <text x="692" y="492" width="500" height="36" font="data" size="28" color="primary"><p>06</p></text>
+  <text x="692" y="532" width="500" height="30" font="body" size="22" color="primary"><p><strong>CSRF, HTTPS, monitoring</strong></p></text>
+  <text x="692" y="564" width="500" height="26" font="body" size="18" color="secondary-text"><p>Ochrana formulářů, TLS a alerty.</p></text>
+
+  <text x="60" y="676" width="400" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+  <text x="1180" y="676" width="40" height="22" font="caption" size="14" color="secondary-text" align="right"><p>10</p></text>
+</slide>

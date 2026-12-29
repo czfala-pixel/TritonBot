@@ -1,0 +1,28 @@
+<slide id="why">
+  <background color="page-background"/>
+  <text x="60" y="44" width="900" height="56" font="heading" size="40" color="primary"><p><strong>Proč administrace vznikla</strong></p></text>
+  <shape type="line" x="60" y="112" width="1160" height="0" stroke="primary" stroke-width="2"/>
+  <text x="60" y="132" width="1000" height="30" font="body" size="22" color="secondary-text"><p>Správa Discord funkcí vyžadovala příkazy v chatu a ruční zásahy do databáze.</p></text>
+
+  <shape type="rect" x="60" y="200" width="373" height="300" fill="card-surface"/>
+  <shape type="rect" x="60" y="200" width="5" height="300" fill="accent"/>
+  <text x="92" y="222" width="313" height="46" font="data" size="32" color="primary"><p>01</p></text>
+  <text x="92" y="272" width="313" height="34" font="body" size="26" color="primary"><p><strong>Méně ruční práce</strong></p></text>
+  <text x="92" y="318" width="313" height="150" font="body" size="20" color="body-text" line-height="1.45"><p>Akce, timery a účastníci se spravují z prohlížeče místo přímých dotazů do SQLite.</p></text>
+
+  <shape type="rect" x="453" y="200" width="373" height="300" fill="card-surface"/>
+  <shape type="rect" x="453" y="200" width="5" height="300" fill="accent"/>
+  <text x="485" y="222" width="313" height="46" font="data" size="32" color="primary"><p>02</p></text>
+  <text x="485" y="272" width="313" height="34" font="body" size="26" color="primary"><p><strong>Rychlý přehled</strong></p></text>
+  <text x="485" y="318" width="313" height="150" font="body" size="20" color="body-text" line-height="1.45"><p>Dashboard ukáže aktivní akce, doručené připomínky i stav databáze na jednom místě.</p></text>
+
+  <shape type="rect" x="846" y="200" width="373" height="300" fill="card-surface"/>
+  <shape type="rect" x="846" y="200" width="5" height="300" fill="accent"/>
+  <text x="878" y="222" width="313" height="46" font="data" size="32" color="primary"><p>03</p></text>
+  <text x="878" y="272" width="313" height="34" font="body" size="26" color="primary"><p><strong>Bezpečné operace</strong></p></text>
+  <text x="878" y="318" width="313" height="150" font="body" size="20" color="body-text" line-height="1.45"><p>Zrušení a smazání akce mají potvrzení, session je podepsaná a server poslouchá jen lokálně.</p></text>
+
+  <text x="60" y="530" width="1160" height="26" font="caption" size="16" color="secondary-text"><p>Výchozí stav před etapou 2: správa pouze přes Discord příkazy a ruční SQL.</p></text>
+  <text x="60" y="676" width="400" height="22" font="caption" size="14" color="secondary-text"><p>TritonBot · webová administrace</p></text>
+  <text x="1180" y="676" width="40" height="22" font="caption" size="14" color="secondary-text" align="right"><p>2</p></text>
+</slide>

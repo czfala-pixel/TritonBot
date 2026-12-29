@@ -1,0 +1,8 @@
+<slide id="cover">
+  <background color="page-background"/>
+  <image x="0" y="212" width="1280" height="508" src="C:/Users/czfal/Documents/discord_bot/manus-slides/tritonbot-webov-administrace-my7t08t5-64d2c8ff/assets/generated/cover-server-rack-99d066ef0466.png" fit="cover"/>
+  <shape type="rect" x="60" y="44" width="5" height="132" fill="accent"/>
+  <text x="88" y="40" width="1150" height="90" font="display" size="60" color="primary" line-height="1.1"><p><strong>TritonBot — webová administrace</strong></p></text>
+  <text x="88" y="132" width="1120" height="40" font="body" size="26" color="body-text"><p>Architektura, funkce a nasazení na stejném VPS</p></text>
+  <text x="88" y="176" width="1120" height="26" font="caption" size="16" color="secondary-text"><p>Interní technický report · prosinec 2026</p></text>
+</slide>

@@ -186,7 +186,12 @@ class GameEventTimersCog(commands.Cog):
 
         for config in self._get_enabled_configs():
             for event in WEEKLY_SCHEDULE:
-                phase = self._matching_phase(event, current_minute, config)
+                phase = self._matching_phase(
+                    event,
+                    current_minute,
+                    config,
+                    current_weekday=now.weekday(),
+                )
                 if phase is not None:
                     await self._send_event_notice(config, event, phase, now, event_date)
             if self._last_cleanup_date != event_date:
@@ -301,7 +306,10 @@ class GameEventTimersCog(commands.Cog):
         event: ScheduledGameEvent,
         current_minute: int,
         config: GameEventTimerConfig,
+        current_weekday: int,
     ) -> str | None:
+        if event.weekday != current_weekday:
+            return None
         if current_minute == event.start_minute:
             return "start"
         if config.notify_before_minutes and current_minute == event.start_minute - config.notify_before_minutes:

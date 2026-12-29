@@ -37,6 +37,18 @@ class GameEventTimerTests(unittest.TestCase):
         self.assertTrue(self.service.disable(1))
         self.assertFalse(self.service.get_config(1).enabled)
 
+    def test_user_event_preferences_filter_subscribers(self):
+        title = WEEKLY_SCHEDULE[0].title
+        self.service.set_preference(1, 42, title, True)
+        self.service.set_preference(1, 43, title, False)
+        self.service.set_preference(1, 42, "Jiný event", True)
+
+        self.assertEqual(self.service.get_subscriber_ids(1, title), [42])
+        self.assertEqual(
+            set(self.service.get_user_preferences(1, 42)),
+            {"Jiný event", title},
+        )
+
     def test_delivery_is_deduplicated(self):
         event = WEEKLY_SCHEDULE[0]
         self.service.save_config(1, 123)

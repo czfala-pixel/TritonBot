@@ -15,6 +15,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 
@@ -25,6 +26,7 @@ STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
 sys.path.insert(0, str(ROOT))
 from database.connection import DATABASE_PATH, get_connection, initialize_database  # noqa: E402
 from deploy.backup_sqlite import backup  # noqa: E402
+from services.birthday_service import BirthdayService  # noqa: E402
 from services.event_service import EventService  # noqa: E402
 from services.game_event_timer_service import GameEventTimerService  # noqa: E402
 
@@ -202,6 +204,10 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self.event_detail(int(parsed.path.rsplit("/", 1)[1]))
             elif parsed.path == "/api/timers":
                 self.timers()
+            elif parsed.path == "/api/birthdays":
+                self.birthdays(parse_qs(parsed.query))
+            elif parsed.path == "/api/birthday-configs":
+                self.birthday_configs()
             elif parsed.path == "/api/health":
                 self.health()
             else:
@@ -251,6 +257,79 @@ class AdminHandler(BaseHTTPRequestHandler):
             elif parsed.path.startswith("/api/timers/") and parsed.path.endswith("/disable"):
                 guild_id = int(parsed.path.split("/")[-2])
                 self.send_json({"disabled": GameEventTimerService().disable(guild_id)})
+            elif parsed.path.startswith("/api/timers/") and parsed.path.endswith("/configure"):
+                guild_id = int(parsed.path.split("/")[-2])
+                payload = self.read_json()
+                config = GameEventTimerService().save_config(
+                    guild_id=guild_id,
+                    channel_id=int(payload["channel_id"]),
+                    notify_before_minutes=int(payload.get("notify_before_minutes", 15)),
+                    cleanup_after_days=int(payload.get("cleanup_after_days", 7)),
+                )
+                self.send_json({
+                    "guild_id": config.guild_id,
+                    "channel_id": config.channel_id,
+                    "enabled": config.enabled,
+                    "notify_before_minutes": config.notify_before_minutes,
+                    "cleanup_after_days": config.cleanup_after_days,
+                })
+            elif parsed.path.startswith("/api/birthday-configs/") and parsed.path.endswith("/configure"):
+                guild_id = int(parsed.path.split("/")[-2])
+                payload = self.read_json()
+                config = BirthdayService().set_channel(guild_id, int(payload["channel_id"]))
+                self.send_json({
+                    "guild_id": config.guild_id,
+                    "channel_id": config.channel_id,
+                    "enabled": config.enabled,
+                })
+            elif parsed.path.startswith("/api/birthday-configs/") and parsed.path.endswith("/disable"):
+                guild_id = int(parsed.path.split("/")[-2])
+                self.send_json({"disabled": BirthdayService().disable_channel(guild_id)})
+            elif parsed.path == "/api/birthdays/send-today":
+                payload = self.read_json()
+                value = str(payload.get("guild_id", "")).strip()
+                guild_id = int(value) if value else None
+                service = BirthdayService()
+                date_text = datetime.now(ZoneInfo("Europe/Prague")).date().isoformat()
+                configs = service.get_enabled_configs()
+                if guild_id is not None:
+                    configs = [config for config in configs if config.guild_id == guild_id]
+                queued = sum(
+                    service.queue_manual_delivery(config.guild_id, date_text)
+                    for config in configs
+                )
+                self.send_json({
+                    "queued": queued,
+                    "message": (
+                        "Požadavek byl předán botovi; přání se odešle během následující minuty."
+                        if queued else "Pro zadaný server není nastavený aktivní narozeninový kanál."
+                    ),
+                })
+            elif parsed.path.startswith("/api/birthdays/") and parsed.path.endswith("/update"):
+                parts = parsed.path.strip("/").split("/")
+                guild_id, user_id = int(parts[-3]), int(parts[-2])
+                payload = self.read_json()
+                record = BirthdayService().set_birthday(
+                    guild_id=guild_id,
+                    user_id=user_id,
+                    month=int(payload["month"]),
+                    day=int(payload["day"]),
+                    username=str(payload.get("username", "")).strip() or None,
+                )
+                self.send_json({
+                    "guild_id": record.guild_id,
+                    "user_id": record.user_id,
+                    "username": record.username,
+                    "month": record.month,
+                    "day": record.day,
+                })
+            elif parsed.path.startswith("/api/events/") and parsed.path.endswith("/finish"):
+                event_id = int(parsed.path.split("/")[-2])
+                result = EventService().set_status(event_id, "finished")
+                if not result.success:
+                    self.send_error_json(HTTPStatus.BAD_REQUEST, result.message)
+                else:
+                    self.send_json({"success": True, "message": "Akce byla ukončena."})
             else:
                 self.send_error_json(HTTPStatus.NOT_FOUND, "Endpoint neexistuje.")
         except (ValueError, KeyError, json.JSONDecodeError) as exc:
@@ -262,12 +341,23 @@ class AdminHandler(BaseHTTPRequestHandler):
         if not self.require_auth() or not self.require_csrf():
             return
         try:
-            event_id = int(urlparse(self.path).path.rsplit("/", 1)[1])
-            result = EventService().delete_event(event_id)
-            if not result.success:
-                self.send_error_json(HTTPStatus.NOT_FOUND, result.message)
+            parts = urlparse(self.path).path.strip("/").split("/")
+            if len(parts) == 3 and parts[:2] == ["api", "events"]:
+                event_id = int(parts[2])
+                result = EventService().delete_event(event_id)
+                if not result.success:
+                    self.send_error_json(HTTPStatus.NOT_FOUND, result.message)
+                else:
+                    self.send_json({"success": True, "message": result.message})
+            elif len(parts) == 4 and parts[:2] == ["api", "birthdays"]:
+                guild_id, user_id = int(parts[2]), int(parts[3])
+                removed = BirthdayService().remove_birthday(guild_id, user_id)
+                if not removed:
+                    self.send_error_json(HTTPStatus.NOT_FOUND, "Narozeniny neexistují.")
+                else:
+                    self.send_json({"success": True, "message": "Narozeniny byly odstraněny."})
             else:
-                self.send_json({"success": True, "message": result.message})
+                self.send_error_json(HTTPStatus.NOT_FOUND, "Endpoint neexistuje.")
         except ValueError as exc:
             self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
 
@@ -279,6 +369,8 @@ class AdminHandler(BaseHTTPRequestHandler):
                 "participants": connection.execute("SELECT COUNT(*) FROM event_participants").fetchone()[0],
                 "timer_configs": connection.execute("SELECT COUNT(*) FROM game_event_timer_configs WHERE enabled = 1").fetchone()[0],
                 "delivery_records": connection.execute("SELECT COUNT(*) FROM game_event_timer_deliveries").fetchone()[0],
+                "birthday_users": connection.execute("SELECT COUNT(*) FROM birthdays").fetchone()[0],
+                "birthday_channels": connection.execute("SELECT COUNT(*) FROM birthday_configs WHERE enabled = 1").fetchone()[0],
             }
         finally:
             connection.close()
@@ -313,6 +405,32 @@ class AdminHandler(BaseHTTPRequestHandler):
         connection = get_connection()
         try:
             rows = connection.execute("SELECT guild_id, channel_id, enabled, notify_before_minutes, cleanup_after_days, updated_at FROM game_event_timer_configs ORDER BY guild_id").fetchall()
+            self.send_json([row_dict(row) for row in rows])
+        finally:
+            connection.close()
+
+    def birthdays(self, query: dict[str, list[str]]) -> None:
+        value = query.get("guild_id", [""])[0].strip()
+        guild_id = int(value) if value else None
+        records = BirthdayService().list_birthdays(guild_id)
+        self.send_json([
+            {
+                "guild_id": record.guild_id,
+                "user_id": record.user_id,
+                "username": record.username,
+                "month": record.month,
+                "day": record.day,
+            }
+            for record in records
+        ])
+
+    def birthday_configs(self) -> None:
+        connection = get_connection()
+        try:
+            rows = connection.execute(
+                "SELECT guild_id, channel_id, enabled, updated_at "
+                "FROM birthday_configs ORDER BY guild_id"
+            ).fetchall()
             self.send_json([row_dict(row) for row in rows])
         finally:
             connection.close()

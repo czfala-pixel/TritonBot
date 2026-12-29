@@ -79,6 +79,15 @@ CREATE TABLE IF NOT EXISTS game_event_timer_deliveries (
     PRIMARY KEY (guild_id, event_date, weekday, start_minute, phase)
 );
 
+CREATE TABLE IF NOT EXISTS game_event_preferences (
+    guild_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    event_title TEXT NOT NULL,
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (guild_id, user_id, event_title)
+);
+
 CREATE TABLE IF NOT EXISTS attendance_records (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     guild_id INTEGER NOT NULL,
@@ -125,6 +134,40 @@ CREATE TABLE IF NOT EXISTS triton_member_links (
     UNIQUE (guild_id, triton_name)
 );
 
+CREATE TABLE IF NOT EXISTS birthdays (
+    guild_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    username TEXT,
+    birth_month INTEGER NOT NULL CHECK (birth_month BETWEEN 1 AND 12),
+    birth_day INTEGER NOT NULL CHECK (birth_day BETWEEN 1 AND 31),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (guild_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS birthday_configs (
+    guild_id INTEGER PRIMARY KEY,
+    channel_id INTEGER NOT NULL,
+    enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS birthday_deliveries (
+    guild_id INTEGER NOT NULL,
+    birthday_date TEXT NOT NULL,
+    message_id INTEGER,
+    sent_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (guild_id, birthday_date)
+);
+
+CREATE TABLE IF NOT EXISTS birthday_dispatch_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    guild_id INTEGER NOT NULL,
+    birthday_date TEXT NOT NULL,
+    requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    processed_at TEXT
+);
+
 CREATE INDEX IF NOT EXISTS idx_events_status_starts_at ON events(status, starts_at);
 CREATE INDEX IF NOT EXISTS idx_event_participants_event_response ON event_participants(event_id, response);
 CREATE INDEX IF NOT EXISTS idx_event_participants_user ON event_participants(user_id);
@@ -132,6 +175,7 @@ CREATE INDEX IF NOT EXISTS idx_attendance_guild_user ON attendance_records(guild
 CREATE INDEX IF NOT EXISTS idx_fees_guild_period ON guild_fees(guild_id, period);
 CREATE INDEX IF NOT EXISTS idx_vacations_active ON vacations(guild_id, user_id, starts_on, ends_on);
 CREATE INDEX IF NOT EXISTS idx_triton_member_links_name ON triton_member_links(guild_id, triton_name);
+CREATE INDEX IF NOT EXISTS idx_birthdays_date ON birthdays(guild_id, birth_month, birth_day);
 """
 
 
@@ -152,6 +196,12 @@ def _migrate_existing_schema(connection: sqlite3.Connection) -> None:
     }
     if "target_role_id" not in columns:
         connection.execute("ALTER TABLE events ADD COLUMN target_role_id INTEGER")
+    birthday_columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(birthdays)").fetchall()
+    }
+    if birthday_columns and "username" not in birthday_columns:
+        connection.execute("ALTER TABLE birthdays ADD COLUMN username TEXT")
 
 
 def initialize_database() -> None:

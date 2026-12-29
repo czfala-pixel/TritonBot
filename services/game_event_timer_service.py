@@ -83,13 +83,62 @@ class GameEventTimerService:
         finally:
             connection.close()
 
+    def set_preference(
+        self, guild_id: int, user_id: int, event_title: str, enabled: bool
+    ) -> None:
+        connection = get_connection()
+        try:
+            connection.execute(
+                """
+                INSERT INTO game_event_preferences (guild_id, user_id, event_title, enabled)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(guild_id, user_id, event_title) DO UPDATE SET
+                    enabled = excluded.enabled,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (guild_id, user_id, event_title, int(enabled)),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+    def get_user_preferences(self, guild_id: int, user_id: int) -> list[str]:
+        connection = get_connection()
+        try:
+            rows = connection.execute(
+                """
+                SELECT event_title FROM game_event_preferences
+                WHERE guild_id = ? AND user_id = ? AND enabled = 1
+                ORDER BY event_title
+                """,
+                (guild_id, user_id),
+            ).fetchall()
+        finally:
+            connection.close()
+        return [row["event_title"] for row in rows]
+
+    def get_subscriber_ids(self, guild_id: int, event_title: str) -> list[int]:
+        connection = get_connection()
+        try:
+            rows = connection.execute(
+                """
+                SELECT user_id FROM game_event_preferences
+                WHERE guild_id = ? AND event_title = ? AND enabled = 1
+                ORDER BY user_id
+                """,
+                (guild_id, event_title),
+            ).fetchall()
+        finally:
+            connection.close()
+        return [int(row["user_id"]) for row in rows]
+
     def claim_delivery(
         self,
         guild_id: int,
         event_date: str,
         event: ScheduledGameEvent,
         phase: str,
-        message_id: int,
+        message_id: int | None,
     ) -> bool:
         """Zaregistruje odeslání. False znamená, že zpráva už byla zpracována."""
         connection = get_connection()

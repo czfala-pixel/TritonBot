@@ -11,6 +11,17 @@ from services.guild_records_service import GuildRecordsService
 from views.event_view import EventView
 
 
+async def replace_panel_message(interaction: discord.Interaction, **kwargs) -> None:
+    """Smaže původní panelovou zprávu a odešle místo ní novou odpověď."""
+    if interaction.message is not None:
+        try:
+            await interaction.message.delete()
+        except discord.NotFound:
+            # Zpráva mohla být mezitím odstraněna ručně; odpověď stále odešli.
+            pass
+    await interaction.response.send_message(**kwargs)
+
+
 class GuideSelect(discord.ui.Select):
     def __init__(self) -> None:
         super().__init__(
@@ -354,25 +365,29 @@ class CommandPanelView(discord.ui.View):
 
     @discord.ui.button(label="Akce", style=discord.ButtonStyle.primary, emoji="🎮", custom_id="panel:actions")
     async def actions(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
-        await interaction.response.edit_message(
+        await replace_panel_message(
+            interaction,
             content="Vyber, co chceš udělat s akcemi:", embed=None, view=EventMenuView()
         )
 
     @discord.ui.button(label="Eventy", style=discord.ButtonStyle.primary, emoji="⏱️", custom_id="panel:events")
     async def events(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
-        await interaction.response.edit_message(
+        await replace_panel_message(
+            interaction,
             content="Vyber přehled herních eventů:", embed=None, view=EventScheduleView()
         )
 
     @discord.ui.button(label="Moje údaje", style=discord.ButtonStyle.success, emoji="👤", custom_id="panel:personal")
     async def personal(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
-        await interaction.response.edit_message(
+        await replace_panel_message(
+            interaction,
             content="Správa tvých údajů:", embed=None, view=PersonalMenuView()
         )
 
     @discord.ui.button(label="Herní nápověda", style=discord.ButtonStyle.success, emoji="📖", custom_id="panel:guide")
     async def guide(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
-        await interaction.response.edit_message(
+        await replace_panel_message(
+            interaction,
             content="Vyber způsob hledání v herní nápovědě:", embed=None, view=GuideMenuView()
         )
 
@@ -394,7 +409,7 @@ class CommandPanelView(discord.ui.View):
             ),
             color=discord.Color.orange(),
         )
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        await replace_panel_message(interaction, embed=embed, ephemeral=True)
 
 
 def build_guide_embed(entry) -> discord.Embed:

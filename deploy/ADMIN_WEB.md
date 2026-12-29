@@ -43,7 +43,7 @@ sudo journalctl -u tritonbot-admin -f
 
 Pro přístup z internetu použij reverzní proxy, například nginx, s HTTPS a případně další IP allow-list ochranou. Webový proces není záměrně vystaven přímo na veřejném rozhraní.
 
-## Aktuální MVP
+## Aktuální funkce
 
 - přihlášení administrátora přes podepsanou HttpOnly session cookie,
 - CSRF ochrana všech mutujících endpointů (zrušení/smazání akce, záloha, logout),
@@ -53,6 +53,12 @@ Pro přístup z internetu použij reverzní proxy, například nginx, s HTTPS a 
 - seznam akcí s filtrem podle stavu,
 - zrušení a trvalé smazání akce s potvrzením v prohlížeči,
 - přehled konfigurace timerů,
+- nastavení a vypnutí timerů pro konkrétní server a kanál,
+- ukončení aktivní akce z webu,
+- přehled a mazání uložených narozenin uživatelů,
+- nastavení a vypnutí narozeninového kanálu,
+- ruční vyvolání dnešních narozeninových přání přes frontu zpracovanou botem,
+- metriky narozeninových uživatelů a aktivních narozeninových kanálů,
 - SQLite health check,
 - ruční SQLite záloha.
 
@@ -63,6 +69,17 @@ API je implementované ve `admin_web/server.py` a rozhraní v `admin_web/static/
 Administrace je určena pro VPS za HTTPS reverzní proxy. Proces standardně naslouchá jen na `127.0.0.1`, takže ho nevystavuj přímo do internetu. Při použití nginxu nebo Caddy nastav HTTPS a změň `WEB_COOKIE_SECURE=1`; reverzní proxy musí zachovat cookies a směrovat pouze na lokální port administrace.
 
 MVP používá jeden účet z proměnných `ADMIN_USERNAME` a `ADMIN_PASSWORD`. Pro více administrátorů, role a auditní log je vhodné nasadit databázové účty s hashovanými hesly. Tajné hodnoty nikdy nevkládej do Gitu ani do systemd unit souboru.
+
+### Doporučené zabezpečení
+
+- Nech `WEB_HOST=127.0.0.1`; tím nebude administrace přímo dostupná z internetu.
+- Pro vzdálený přístup použij nginx nebo Caddy s HTTPS a reverzní proxy na `127.0.0.1:8080`.
+- Nastav dlouhé náhodné `ADMIN_PASSWORD` a `WEB_SESSION_SECRET` alespoň na 24 znaků.
+- Za HTTPS nastav `WEB_COOKIE_SECURE=1`; cookie je HttpOnly a SameSite=Lax.
+- Na firewallu povol pouze port HTTPS reverse proxy, nikoli port 8080.
+- Administrace má CSRF ochranu, rate-limit přihlášení a bezpečnostní HTTP hlavičky, ale stále ji nevystavuj přímo přes HTTP.
+
+Ruční přání se spouští tlačítkem **Odeslat dnešní přání**. Web pouze uloží požadavek do fronty; vlastní odeslání přes Discord API provádí bot.
 
 ## Aktualizace
 

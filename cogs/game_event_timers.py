@@ -19,6 +19,15 @@ from services.game_event_timer_service import (
 
 
 TIMER_MARKER = "Automatický event timer"
+EVENT_TITLES = tuple(sorted({event.title for event in WEEKLY_SCHEDULE}))
+
+
+async def event_title_autocomplete(
+    interaction: discord.Interaction, current: str
+) -> list[app_commands.Choice[str]]:
+    normalized = current.casefold().strip()
+    matches = [title for title in EVENT_TITLES if normalized in title.casefold()]
+    return [app_commands.Choice(name=title[:100], value=title) for title in matches[:25]]
 
 
 class GameEventTimersCog(commands.Cog):
@@ -32,6 +41,66 @@ class GameEventTimersCog(commands.Cog):
 
     def cog_unload(self) -> None:
         self.run_timers.cancel()
+
+    event_notifications = app_commands.Group(
+        name="eventy-upozorneni",
+        description="Vyber pravidelné serverové eventy, na které chceš DM upozornění.",
+    )
+
+    @event_notifications.command(name="nastav", description="Zapne nebo vypne upozornění na konkrétní event.")
+    @app_commands.describe(
+        event="Název pravidelného eventu",
+        zapnout="Ano = posílat DM, Ne = neposílat DM",
+    )
+    @app_commands.autocomplete(event=event_title_autocomplete)
+    @app_commands.guild_only()
+    async def set_event_preference(
+        self,
+        interaction: discord.Interaction,
+        event: str,
+        zapnout: bool,
+    ) -> None:
+        if event not in EVENT_TITLES:
+            await interaction.response.send_message(
+                "Tento pravidelný event není v aktuálním rozpisu.", ephemeral=True
+            )
+            return
+        self.timer_service.set_preference(
+            interaction.guild_id, interaction.user.id, event, zapnout
+        )
+        await interaction.response.send_message(
+            f"Upozornění na **{event}** jsou nyní "
+            f"{'zapnutá' if zapnout else 'vypnutá'}.",
+            ephemeral=True,
+        )
+
+    @event_notifications.command(name="seznam", description="Zobrazí tvoje zapnutá eventová upozornění.")
+    @app_commands.guild_only()
+    async def list_event_preferences(self, interaction: discord.Interaction) -> None:
+        titles = self.timer_service.get_user_preferences(
+            interaction.guild_id, interaction.user.id
+        )
+        await interaction.response.send_message(
+            "Na tyto eventy ti budu posílat DM:\n" + "\n".join(f"• {title}" for title in titles)
+            if titles else "Nemáš zapnuté žádné pravidelné eventové upozornění.",
+            ephemeral=True,
+        )
+
+    @event_notifications.command(name="vse", description="Zapne nebo vypne upozornění na všechny pravidelné eventy.")
+    @app_commands.describe(zapnout="Ano = zapnout všechna, Ne = vypnout všechna")
+    @app_commands.guild_only()
+    async def set_all_event_preferences(
+        self, interaction: discord.Interaction, zapnout: bool
+    ) -> None:
+        for title in EVENT_TITLES:
+            self.timer_service.set_preference(
+                interaction.guild_id, interaction.user.id, title, zapnout
+            )
+        await interaction.response.send_message(
+            f"Všechna pravidelná eventová upozornění jsou nyní "
+            f"{'zapnutá' if zapnout else 'vypnutá'}.",
+            ephemeral=True,
+        )
 
     @app_commands.command(
         name="eventy-nastavit",
@@ -212,13 +281,9 @@ class GameEventTimersCog(commands.Cog):
     ) -> None:
         if self.timer_service.get_delivery(config.guild_id, event_date, event, phase):
             return
-        channel = self.bot.get_channel(config.channel_id)
-        if channel is None:
-            try:
-                channel = await self.bot.fetch_channel(config.channel_id)
-            except (discord.NotFound, discord.Forbidden, discord.HTTPException):
-                return
-        if not hasattr(channel, "send"):
+        subscriber_ids = self.timer_service.get_subscriber_ids(config.guild_id, event.title)
+        if not subscriber_ids:
+            self.timer_service.claim_delivery(config.guild_id, event_date, event, phase, None)
             return
 
         if phase == "before":
@@ -233,16 +298,23 @@ class GameEventTimersCog(commands.Cog):
 
         embed = discord.Embed(title=title, description=description, color=discord.Color.gold())
         embed.set_footer(text=TIMER_MARKER)
-        try:
-            message = await channel.send(embed=embed)
-        except (discord.Forbidden, discord.HTTPException):
-            return
+        for user_id in subscriber_ids:
+            user = self.bot.get_user(user_id)
+            if user is None:
+                try:
+                    user = await self.bot.fetch_user(user_id)
+                except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+                    continue
+            try:
+                await user.send(embed=embed)
+            except (discord.Forbidden, discord.HTTPException):
+                continue
         self.timer_service.claim_delivery(
             config.guild_id,
             event_date,
             event,
             phase,
-            message.id,
+            None,
         )
 
     async def _cleanup_old_messages(self, config: GameEventTimerConfig) -> None:

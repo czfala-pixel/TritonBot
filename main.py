@@ -23,6 +23,7 @@ logger = logging.getLogger("tritonbot")
 
 
 EXTENSIONS = (
+    "cogs.birthday",
     "cogs.command_panel",
     "cogs.events",
     "cogs.game_event_timers",

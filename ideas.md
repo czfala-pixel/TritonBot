@@ -18,4 +18,4 @@
 
 # Automatický log pro vedení: Tichý kanál, kam bot zapisuje, kdo odešel ze serveru, kdo komu změnil roli nebo smazal zprávu – při řešení sporů v cechu se to občas hodí.
 
-# Automatický odesílání přání k narozeninám (/birthday set, /birthday delete. A opět s SQLite)
+~~# Automatický odesílání přání k narozeninám (/birthday set, /birthday delete. A opět s SQLite)~~

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import asyncio
 import unittest
+from unittest import mock
+from unittest.mock import AsyncMock
 
 import discord
 
@@ -9,11 +12,23 @@ from views.command_panel_view import (
     EventPaginationView,
     CommandPanelView,
     GuideSelectView,
+    replace_panel_message,
 )
 from views.event_view import EventView
 
 
 class CommandPanelTests(unittest.TestCase):
+    def test_replace_panel_message_deletes_old_message_before_sending(self):
+        message = mock.Mock()
+        message.delete = AsyncMock()
+        interaction = mock.Mock(message=message)
+        interaction.response.send_message = AsyncMock()
+
+        asyncio.run(replace_panel_message(interaction, content="Nové menu"))
+
+        message.delete.assert_awaited_once_with()
+        interaction.response.send_message.assert_awaited_once_with(content="Nové menu")
+
     def test_panel_is_persistent_and_has_expected_buttons(self):
         view = CommandPanelView()
 

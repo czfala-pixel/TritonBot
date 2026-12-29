@@ -218,6 +218,44 @@ První příkaz zobrazí zbývající dnešní nebo nejbližší eventy, druhý 
 /eventy-dnes
 ```
 
+### `/eventy-upozorneni`
+
+Osobní upozornění se týkají pravidelných serverových eventů z týdenního rozpisu, například Gladiator arény nebo dropů. Bot posílá upozornění soukromě do DM pouze na vybrané eventy.
+
+```text
+/eventy-upozorneni nastav event:<vyber> zapnout:Ano
+/eventy-upozorneni seznam
+/eventy-upozorneni vse zapnout:Ano
+```
+
+Volbou `zapnout:Ne` se konkrétní upozornění vypne. Veřejné hromadné timerové zprávy se v tomto režimu neposílají.
+
+## Narozeniny
+
+Každý uživatel si může uložit den a měsíc narození. Administrátor nastaví kanál, do kterého bot každý den v 9:00 podle českého času (Europe/Prague) odešle přání.
+
+### `/birthday set`
+
+```text
+/birthday set day:17 month:5
+```
+
+### `/birthday remove`
+
+Odstraní vlastní uložené narozeniny.
+
+### `/birthday channel`
+
+Vyžaduje oprávnění **Spravovat server**.
+
+```text
+/birthday channel channel:#narozeniny
+```
+
+### `/birthday disable`
+
+Vypne automatická narozeninová přání na serveru.
+
 
 ## Herní helper příkazy
 

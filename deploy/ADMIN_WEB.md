@@ -84,7 +84,7 @@ Ruční přání se spouští tlačítkem **Odeslat dnešní přání**. Web pou
 ## Aktualizace
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 sudo -u tritonbot git pull --ff-only
 sudo systemctl restart tritonbot tritonbot-admin
 sudo systemctl status tritonbot tritonbot-admin --no-pager

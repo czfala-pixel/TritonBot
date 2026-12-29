@@ -7,14 +7,14 @@ After=network-online.target tritonbot.service
 Type=simple
 User=tritonbot
 Group=tritonbot
-WorkingDirectory=/opt/discord_bot
+WorkingDirectory=/opt/tritonbot
 EnvironmentFile=/etc/tritonbot/tritonbot.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/discord_bot/.venv/bin/python -m admin_web.server
+ExecStart=/opt/tritonbot/.venv/bin/python -m admin_web.server
 Restart=on-failure
 RestartSec=10
 UMask=0077
-ReadWritePaths=/opt/discord_bot/data /opt/discord_bot/backups
+ReadWritePaths=/opt/tritonbot/data /opt/tritonbot/backups
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true

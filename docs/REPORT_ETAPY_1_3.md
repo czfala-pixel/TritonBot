@@ -1,7 +1,7 @@
 # TritonBot — report etap 1–3
 
 Datum kontroly: 28. 12. 2026 21:48 CET  
-Prostředí: Windows desktop, pracovní kopie `discord_bot`  
+Prostředí: Windows desktop, pracovní kopie `TritonBot`
 Rozsah: lokální stabilizace, SQLite, persistentní views, timery, oprávnění a příprava deploye.
 
 ## Výsledek lokální kontroly

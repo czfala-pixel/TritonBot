@@ -9,16 +9,16 @@ StartLimitBurst=5
 Type=simple
 User=tritonbot
 Group=tritonbot
-WorkingDirectory=/opt/discord_bot
+WorkingDirectory=/opt/tritonbot
 EnvironmentFile=/etc/tritonbot/tritonbot.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/discord_bot/.venv/bin/python /opt/discord_bot/main.py
+ExecStart=/opt/tritonbot/.venv/bin/python /opt/tritonbot/main.py
 Restart=on-failure
 RestartSec=10
 UMask=0077
 
 # SQLite zapisuje pouze do této složky.
-ReadWritePaths=/opt/discord_bot/data
+ReadWritePaths=/opt/tritonbot/data
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true

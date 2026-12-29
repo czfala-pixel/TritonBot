@@ -23,5 +23,5 @@
 ## Na serveru vytvořit ručně
 
 - `/etc/tritonbot/tritonbot.env` s tokenem a Firebase URL,
-- `/opt/discord_bot/data/` pro SQLite databázi,
-- `/opt/discord_bot/backups/` pro lokální zálohy.
+- `/opt/tritonbot/data/` pro SQLite databázi,
+- `/opt/tritonbot/backups/` pro lokální zálohy.

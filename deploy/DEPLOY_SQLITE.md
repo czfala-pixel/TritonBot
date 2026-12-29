@@ -4,10 +4,10 @@ Tento návod je určený pro Linux VPS nebo jiný server s Pythonem 3.11+. Bot p
 
 ## Nejjednodušší instalace
 
-Po nahrání projektu do `/opt/discord_bot` spusť jako root:
+Po nahrání projektu do `/opt/tritonbot` spusť jako root:
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 chmod +x deploy/install_server.sh deploy/run_bot.sh
 sudo bash deploy/install_server.sh
 ```
@@ -51,18 +51,18 @@ Token nedávej do Git repozitáře, logu ani checklistu.
 ## Nahrání projektu
 
 ```bash
-git clone <URL_REPOZITARE> /opt/discord_bot
-cd /opt/discord_bot
+git clone <URL_REPOZITARE> /opt/tritonbot
+cd /opt/tritonbot
 ```
 
-Pokud používáš ZIP, rozbal ho do `/opt/discord_bot`.
+Pokud používáš ZIP, rozbal ho do `/opt/tritonbot`.
 
 ## Ruční postup bez instalačního skriptu
 
 Pokud chceš jednotlivé kroky provést ručně:
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt
@@ -87,7 +87,7 @@ sudo systemctl list-timers tritonbot-backup.timer
 Ruční záloha:
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 sudo systemctl start tritonbot-backup.service
 ls -lh backups
 ```
@@ -99,7 +99,7 @@ Lokální záloha není ochrana před ztrátou celého serveru. Zálohy pravidel
 ## Aktualizace nové verze
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 sudo systemctl start tritonbot-backup.service
 sudo systemctl stop tritonbot
 git pull

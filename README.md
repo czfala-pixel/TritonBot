@@ -58,7 +58,7 @@ Nejjednodušší kompletní instalace z kořene projektu:
 sudo bash deploy/install_server.sh
 ```
 
-Instalátor vytvoří uživatele `tritonbot`, virtuální prostředí, tajný soubor `/etc/tritonbot/tritonbot.env`, systemd služby pro bota a administraci a denní SQLite backup timer. Pokud je env soubor nový, skript si bezpečně vyžádá token, heslo a session secret. Projekt může být i mimo `/opt/discord_bot`; služba administrace použije skutečnou cestu z `PROJECT_DIR`.
+Instalátor vytvoří uživatele `tritonbot`, virtuální prostředí, tajný soubor `/etc/tritonbot/tritonbot.env`, systemd služby pro bota a administraci a denní SQLite backup timer. Pokud je env soubor nový, skript si bezpečně vyžádá token, heslo a session secret. Projekt může být i mimo `/opt/tritonbot`; služba administrace použije skutečnou cestu z `PROJECT_DIR`.
 
 Po instalaci:
 

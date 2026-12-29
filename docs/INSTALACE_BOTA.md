@@ -31,8 +31,8 @@ Token nikdy nevkládej do Git repozitáře, dokumentace ani veřejného chatu.
 Na serveru klonuj projekt nebo nahraj ZIP a přejdi do jeho složky:
 
 ```bash
-git clone <URL_REPOZITARE> discord_bot
-cd discord_bot
+git clone <URL_REPOZITARE> tritonbot
+cd tritonbot
 ```
 
 Pokud projekt nahráváš ZIP souborem, rozbal ho a použij jeho kořenovou složku.
@@ -157,8 +157,8 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=tritonbot
-WorkingDirectory=/opt/discord_bot
-ExecStart=/opt/discord_bot/.venv/bin/python /opt/discord_bot/main.py
+WorkingDirectory=/opt/tritonbot
+ExecStart=/opt/tritonbot/.venv/bin/python /opt/tritonbot/main.py
 Restart=on-failure
 RestartSec=10
 Environment=PYTHONUNBUFFERED=1
@@ -187,11 +187,11 @@ Při změnách kódu nejdřív zastav nebo restartuj službu, spusť testy a pot
 Základní služba výše je vhodná pro první test. Pro běžný provoz doporučuji oddělit tajné hodnoty od projektu a použít samostatného systémového uživatele bez shellu:
 
 ```bash
-sudo useradd --system --home /opt/discord_bot --shell /usr/sbin/nologin tritonbot
+sudo useradd --system --home /opt/tritonbot --shell /usr/sbin/nologin tritonbot
 sudo mkdir -p /etc/tritonbot
-sudo chown -R root:tritonbot /opt/discord_bot
-sudo chown -R tritonbot:tritonbot /opt/discord_bot/data
-sudo chmod 750 /opt/discord_bot/data
+sudo chown -R root:tritonbot /opt/tritonbot
+sudo chown -R tritonbot:tritonbot /opt/tritonbot/data
+sudo chmod 750 /opt/tritonbot/data
 ```
 
 Vytvoř `/etc/tritonbot/tritonbot.env` a vlož do něj token a Firebase URL. Soubor nesmí být čitelný běžnými uživateli:
@@ -226,10 +226,10 @@ StartLimitBurst=5
 Type=simple
 User=tritonbot
 Group=tritonbot
-WorkingDirectory=/opt/discord_bot
+WorkingDirectory=/opt/tritonbot
 EnvironmentFile=/etc/tritonbot/tritonbot.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/discord_bot/.venv/bin/python /opt/discord_bot/main.py
+ExecStart=/opt/tritonbot/.venv/bin/python /opt/tritonbot/main.py
 Restart=on-failure
 RestartSec=10
 UMask=0077
@@ -240,7 +240,7 @@ PrivateTmp=true
 PrivateDevices=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/opt/discord_bot/data
+ReadWritePaths=/opt/tritonbot/data
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectKernelLogs=true

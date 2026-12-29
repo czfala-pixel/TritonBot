@@ -14,11 +14,11 @@ V Discord Developer Portalu:
 
 ## 2. Nahraj projekt na server
 
-Nahraj celý projekt například do `/opt/discord_bot` (bez lokálního `.venv`, `.env`, `__pycache__` a živých SQLite záloh):
+Nahraj celý projekt například do `/opt/tritonbot` (bez lokálního `.venv`, `.env`, `__pycache__` a živých SQLite záloh):
 
 ```bash
-sudo mkdir -p /opt/discord_bot
-cd /opt/discord_bot
+sudo mkdir -p /opt/tritonbot
+cd /opt/tritonbot
 # zde projekt naklonuj přes git nebo rozbal ZIP
 ```
 
@@ -29,7 +29,7 @@ Ověř, že existují `main.py`, `requirements.txt` a `deploy/install_server.sh`
 Z kořene projektu:
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 chmod +x deploy/*.sh
 sudo bash deploy/install_server.sh
 ```
@@ -44,7 +44,7 @@ Skript automaticky:
 - nastaví služby `tritonbot` a `tritonbot-admin`,
 - zapne automatický restart a denní zálohu databáze.
 
-Pokud projekt není v `/opt/discord_bot`, spusť instalaci například takto:
+Pokud projekt není v `/opt/tritonbot`, spusť instalaci například takto:
 
 ```bash
 sudo PROJECT_DIR=/srv/tritonbot bash /srv/tritonbot/deploy/install_server.sh
@@ -74,7 +74,7 @@ Veřejně administraci nevystavuj bez HTTPS reverzní proxy. Podrobný postup je
 ```bash
 sudo systemctl status tritonbot-backup.timer --no-pager
 sudo systemctl start tritonbot-backup.service
-ls -lh /opt/discord_bot/backups
+ls -lh /opt/tritonbot/backups
 ```
 
 Lokální zálohy nejsou ochrana před ztrátou celého VPS — pravidelně je kopíruj mimo server.
@@ -84,7 +84,7 @@ Lokální zálohy nejsou ochrana před ztrátou celého VPS — pravidelně je k
 Před aktualizací vytvoř zálohu a zastav službu:
 
 ```bash
-cd /opt/discord_bot
+cd /opt/tritonbot
 sudo systemctl start tritonbot-backup.service
 sudo systemctl stop tritonbot
 sudo -u tritonbot git pull --ff-only

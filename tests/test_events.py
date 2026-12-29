@@ -3,6 +3,7 @@ from __future__ import annotations
 import sqlite3
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -112,6 +113,27 @@ class EventServiceTests(unittest.TestCase):
             ).fetchone()[0]
         self.assertEqual(count, 1)
 
+    def test_concurrent_rsvps_cannot_exceed_capacity(self):
+        event_id = self._create_event(capacity=1)
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = list(
+                executor.map(
+                    lambda participant: self.service.set_participant_response(
+                        event_id, participant, f"Hráč {participant}", "going"
+                    ),
+                    (20, 21),
+                )
+            )
+
+        self.assertEqual(sum(result.success for result in results), 1)
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            count = connection.execute(
+                "SELECT COUNT(*) FROM event_participants WHERE event_id = ? AND response = 'going'",
+                (event_id,),
+            ).fetchone()[0]
+        self.assertEqual(count, 1)
+
     def test_update_rejects_capacity_below_current_participants(self):
         event_id = self._create_event(capacity=2)
         self.service.set_participant_response(event_id, 20, "Hráč A", "going")
@@ -161,6 +183,28 @@ class EventServiceTests(unittest.TestCase):
         events = self.service.get_upcoming_events(guild_id=1)
 
         self.assertEqual([event["id"] for event in events], [active_id])
+
+    def test_upcoming_events_sort_by_instant_across_utc_offsets(self):
+        earlier_id = self.service.create_event(
+            guild_id=1,
+            channel_id=2,
+            title="Dřívější okamžik",
+            starts_at=datetime.fromisoformat("2027-01-01T00:30:00+14:00"),
+            capacity=2,
+            created_by=10,
+        )
+        later_id = self.service.create_event(
+            guild_id=1,
+            channel_id=2,
+            title="Pozdější okamžik",
+            starts_at=datetime.fromisoformat("2027-01-01T00:15:00-12:00"),
+            capacity=2,
+            created_by=10,
+        )
+
+        events = self.service.get_upcoming_events(guild_id=1)
+
+        self.assertEqual([event["id"] for event in events], [earlier_id, later_id])
 
     def test_reminder_delivery_is_persistent_and_unique(self):
         event_id = self._create_event()

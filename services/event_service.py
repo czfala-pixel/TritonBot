@@ -280,11 +280,14 @@ class EventService:
         finally:
             connection.close()
 
-        upcoming = [
-            row
-            for row in rows
-            if self._parse_datetime(row["starts_at"]) > now
-        ]
+        upcoming = sorted(
+            (
+                row
+                for row in rows
+                if self._parse_datetime(row["starts_at"]) > now
+            ),
+            key=lambda row: self._parse_datetime(row["starts_at"]),
+        )
         return upcoming[: max(1, min(limit, 25))]
 
     def set_participant_response(
@@ -300,6 +303,9 @@ class EventService:
 
         connection = get_connection()
         try:
+            # Získat zápisový zámek ještě před kontrolou kapacity, aby dvě
+            # souběžná RSVP nemohla obě obsadit poslední volné místo.
+            connection.execute("BEGIN IMMEDIATE")
             event = connection.execute(
                 "SELECT capacity, status FROM events WHERE id = ?",
                 (event_id,),

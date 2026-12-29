@@ -87,4 +87,4 @@ Token, heslo administrace, session secret a Firebase URL patří pouze do `.env`
 
 ## Stav ověření
 
-Lokálně ověřeno: `python -m compileall` a 49 unit testů (`OK`). Ověření slash příkazů, oprávnění, persistentních views a časovačů na skutečném Discord serveru je nutné provést podle checklistu, protože vyžaduje přístup k Discord API a testovací guild.
+Lokálně ověřeno: `python -m compileall` a 66 unit testů (`OK`). Ověření slash příkazů, oprávnění, persistentních views a časovačů na skutečném Discord serveru je nutné provést podle checklistu, protože vyžaduje přístup k Discord API a testovací guild.

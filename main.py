@@ -26,6 +26,7 @@ EXTENSIONS = (
     "cogs.birthday",
     "cogs.command_panel",
     "cogs.events",
+    "services.reminder_service",
     "cogs.game_event_timers",
     "cogs.game_guide",
     "cogs.guild_records",

@@ -17,9 +17,10 @@ load_dotenv(ROOT / ".env")
 
 
 def check_database() -> tuple[bool, str]:
-    from database.connection import DATABASE_PATH, initialize_database
+    from database.connection import DATABASE_PATH
 
-    initialize_database()
+    if not DATABASE_PATH.is_file():
+        return False, f"SQLite databáze neexistuje ({DATABASE_PATH})"
     connection = sqlite3.connect(DATABASE_PATH)
     try:
         result = connection.execute("PRAGMA integrity_check").fetchone()[0]

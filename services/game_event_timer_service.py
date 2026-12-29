@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from database.connection import get_connection
 from services.game_event_schedule import ScheduledGameEvent
@@ -178,7 +178,10 @@ class GameEventTimerService:
                 SELECT message_id FROM game_event_timer_deliveries
                 WHERE guild_id = ? AND sent_at < ? AND message_id IS NOT NULL
                 """,
-                (guild_id, before.astimezone().strftime("%Y-%m-%d %H:%M:%S")),
+                (
+                    guild_id,
+                    before.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+                ),
             ).fetchall()
             return [int(row["message_id"]) for row in rows]
         finally:

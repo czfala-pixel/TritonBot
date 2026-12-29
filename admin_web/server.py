@@ -92,8 +92,34 @@ def row_dict(row: sqlite3.Row) -> dict:
     return {key: row[key] for key in row.keys()}
 
 
+_DISCORD_ID_KEYS = {
+    "guild_id",
+    "channel_id",
+    "message_id",
+    "user_id",
+    "created_by",
+    "target_role_id",
+    "discord_user_id",
+    "role_id",
+    "rules_channel_id",
+}
+
+
+def _json_safe(value: object) -> object:
+    if isinstance(value, dict):
+        return {
+            key: str(item)
+            if key in _DISCORD_ID_KEYS and item is not None
+            else _json_safe(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
+
+
 def json_bytes(value: object) -> bytes:
-    return json.dumps(value, ensure_ascii=False).encode("utf-8")
+    return json.dumps(_json_safe(value), ensure_ascii=False).encode("utf-8")
 
 
 def _client_key(handler: BaseHTTPRequestHandler) -> str:
@@ -103,14 +129,31 @@ def _client_key(handler: BaseHTTPRequestHandler) -> str:
 def _login_allowed(key: str) -> bool:
     now = time.time()
     with _LOGIN_LOCK:
+        for candidate, stamps in list(_LOGIN_ATTEMPTS.items()):
+            active = [stamp for stamp in stamps if stamp > now - LOGIN_WINDOW_SECONDS]
+            if active:
+                _LOGIN_ATTEMPTS[candidate] = active
+            else:
+                _LOGIN_ATTEMPTS.pop(candidate, None)
         attempts = [stamp for stamp in _LOGIN_ATTEMPTS.get(key, []) if stamp > now - LOGIN_WINDOW_SECONDS]
         _LOGIN_ATTEMPTS[key] = attempts
         return len(attempts) < LOGIN_MAX_ATTEMPTS
 
 
-def _record_login_failure(key: str) -> None:
+def _record_login_failure(key: str) -> bool:
     with _LOGIN_LOCK:
-        _LOGIN_ATTEMPTS.setdefault(key, []).append(time.time())
+        now = time.time()
+        attempts = [
+            stamp
+            for stamp in _LOGIN_ATTEMPTS.get(key, [])
+            if stamp > now - LOGIN_WINDOW_SECONDS
+        ]
+        if len(attempts) >= LOGIN_MAX_ATTEMPTS:
+            _LOGIN_ATTEMPTS[key] = attempts
+            return False
+        attempts.append(now)
+        _LOGIN_ATTEMPTS[key] = attempts
+        return True
 
 
 class AdminHandler(BaseHTTPRequestHandler):
@@ -145,6 +188,8 @@ class AdminHandler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError as exc:
             raise ValueError("Neplatná velikost požadavku.") from exc
+        if length <= 0:
+            raise ValueError("Požadavek neobsahuje JSON tělo.")
         if length > MAX_BODY_BYTES:
             raise ValueError("Požadavek je příliš velký.")
         try:
@@ -229,7 +274,9 @@ class AdminHandler(BaseHTTPRequestHandler):
                 expected_password = os.getenv("ADMIN_PASSWORD", "")
                 valid = bool(expected_password) and hmac.compare_digest(str(payload.get("username", "")), expected_user) and hmac.compare_digest(str(payload.get("password", "")), expected_password)
                 if not valid:
-                    _record_login_failure(_client_key(self))
+                    if not _record_login_failure(_client_key(self)):
+                        self.send_error_json(HTTPStatus.TOO_MANY_REQUESTS, "Příliš mnoho pokusů. Zkus to znovu později.")
+                        return
                     self.send_error_json(HTTPStatus.UNAUTHORIZED, "Neplatné přihlašovací údaje.")
                     return
                 session = make_session()

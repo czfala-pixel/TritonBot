@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import database.connection as database
 from services.game_event_schedule import WEEKLY_SCHEDULE, get_upcoming_events
@@ -58,6 +59,26 @@ class GameEventTimerTests(unittest.TestCase):
             self.service.get_delivery(1, "2026-12-28", event, "before")["message_id"],
             555,
         )
+
+    def test_cleanup_cutoff_compares_utc_timestamps(self):
+        event = WEEKLY_SCHEDULE[0]
+        with closing(database.get_connection()) as connection:
+            connection.executemany(
+                """
+                INSERT INTO game_event_timer_deliveries
+                    (guild_id, event_date, weekday, start_minute, phase, message_id, sent_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                [
+                    (1, "2026-06-01", event.weekday, event.start_minute, "before", 555, "2026-06-01 07:30:00"),
+                    (1, "2026-06-02", event.weekday, event.start_minute, "before", 556, "2026-06-01 08:30:00"),
+                ],
+            )
+            connection.commit()
+
+        cutoff = datetime.fromisoformat("2026-06-01T10:00:00+02:00")
+
+        self.assertEqual(self.service.get_message_ids_older_than(1, cutoff), [555])
 
     def test_matching_phase(self):
         event = WEEKLY_SCHEDULE[0]
@@ -113,6 +134,31 @@ class GameEventTimerTests(unittest.TestCase):
 
     def test_upcoming_events_reject_non_positive_limit(self):
         self.assertEqual(get_upcoming_events(datetime.now(), limit=0), ())
+
+
+class GameEventTimerCleanupTests(unittest.IsolatedAsyncioTestCase):
+    async def test_cleanup_deletes_only_database_tracked_messages(self):
+        config = GameEventTimerConfig(1, 123, True, 15, 7)
+        cutoff = datetime.fromisoformat("2026-12-01T00:00:00+01:00")
+        timer_service = MagicMock()
+        timer_service.cleanup_cutoff.return_value = cutoff
+        timer_service.get_message_ids_older_than.return_value = [555]
+        bot = MagicMock()
+        message = MagicMock()
+        message.delete = AsyncMock()
+        channel = MagicMock()
+        channel.fetch_message = AsyncMock(return_value=message)
+        bot.get_channel.return_value = channel
+        cog = object.__new__(GameEventTimersCog)
+        cog.timer_service = timer_service
+        cog.bot = bot
+
+        await cog._cleanup_old_messages(config)
+
+        channel.fetch_message.assert_awaited_once_with(555)
+        message.delete.assert_awaited_once_with()
+        channel.history.assert_not_called()
+        timer_service.delete_delivery_records.assert_called_once_with([555])
 
 
 if __name__ == "__main__":

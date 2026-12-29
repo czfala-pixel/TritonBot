@@ -1,10 +1,22 @@
 from __future__ import annotations
 
 import os
+import io
+import json
 import unittest
 from unittest.mock import patch
 
-from admin_web.server import csrf_for_session, make_session, valid_session
+from admin_web.server import (
+    LOGIN_MAX_ATTEMPTS,
+    AdminHandler,
+    _LOGIN_ATTEMPTS,
+    _login_allowed,
+    _record_login_failure,
+    csrf_for_session,
+    json_bytes,
+    make_session,
+    valid_session,
+)
 
 
 class AdminWebSessionTests(unittest.TestCase):
@@ -26,6 +38,30 @@ class AdminWebSessionTests(unittest.TestCase):
             self.assertIsNotNone(token)
             self.assertNotEqual(token, csrf_for_session(value + "x"))
             self.assertIsNone(csrf_for_session(None))
+
+    def test_discord_ids_are_serialized_as_exact_strings(self):
+        payload = json.loads(json_bytes({"guild_id": 9007199254740993}))
+        self.assertEqual(payload["guild_id"], "9007199254740993")
+
+    def test_read_json_rejects_non_positive_content_length(self):
+        for length in ("0", "-1"):
+            handler = object.__new__(AdminHandler)
+            handler.headers = {"Content-Length": length}
+            handler.rfile = io.BytesIO(b"")
+            with self.subTest(length=length), self.assertRaises(ValueError):
+                handler.read_json()
+
+    def test_login_failure_limit_is_enforced(self):
+        key = "unit-test-login-limit"
+        _LOGIN_ATTEMPTS.pop(key, None)
+        try:
+            for _ in range(LOGIN_MAX_ATTEMPTS):
+                self.assertTrue(_login_allowed(key))
+                self.assertTrue(_record_login_failure(key))
+            self.assertFalse(_login_allowed(key))
+            self.assertFalse(_record_login_failure(key))
+        finally:
+            _LOGIN_ATTEMPTS.pop(key, None)
 
 
 if __name__ == "__main__":

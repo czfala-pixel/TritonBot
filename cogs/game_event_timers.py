@@ -341,19 +341,6 @@ class GameEventTimersCog(commands.Cog):
                 continue
         self.timer_service.delete_delivery_records(deleted_timer_ids)
 
-        if not hasattr(channel, "history"):
-            return
-        try:
-            async for message in channel.history(limit=None, before=cutoff):
-                if message.pinned:
-                    continue
-                try:
-                    await message.delete()
-                except (discord.NotFound, discord.Forbidden, discord.HTTPException):
-                    continue
-        except (discord.Forbidden, discord.HTTPException):
-            return
-
     def _get_enabled_configs(self) -> list[GameEventTimerConfig]:
         connection = get_connection()
         try:

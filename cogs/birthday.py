@@ -118,27 +118,32 @@ class BirthdayCog(commands.Cog):
 
         for request in self.service.get_pending_manual_deliveries():
             config = self.service.get_config(request["guild_id"])
-            if config is not None and config.enabled:
-                await self._send_for_config(config, now, request["birthday_date"])
-            self.service.complete_manual_delivery(request["id"])
+            if config is None or not config.enabled:
+                self.service.complete_manual_delivery(request["id"])
+                continue
+            delivered = await self._send_for_config(
+                config, now, request["birthday_date"]
+            )
+            if delivered:
+                self.service.complete_manual_delivery(request["id"])
 
     async def _send_for_config(
         self, config, now: datetime, birthday_date: str
-    ) -> None:
+    ) -> bool:
         if self.service.get_delivery(config.guild_id, birthday_date) is not None:
-            return
+            return True
         users = self.service.get_birthdays(config.guild_id, now.month, now.day)
         channel = self.bot.get_channel(config.channel_id)
         if channel is None:
             try:
                 channel = await self.bot.fetch_channel(config.channel_id)
             except (discord.NotFound, discord.Forbidden, discord.HTTPException):
-                return
+                return False
         if not hasattr(channel, "send"):
-            return
+            return False
         if not users:
             self.service.claim_delivery(config.guild_id, birthday_date, None)
-            return
+            return True
         mentions = ", ".join(f"<@{record.user_id}>" for record in users)
         content = (
             f"🎉 Všechno nejlepší k narozeninám, {mentions}! "
@@ -152,8 +157,9 @@ class BirthdayCog(commands.Cog):
                 ),
             )
         except (discord.Forbidden, discord.HTTPException):
-            return
+            return False
         self.service.claim_delivery(config.guild_id, birthday_date, message.id)
+        return True
 
     @send_daily_birthdays.before_loop
     async def before_send_daily_birthdays(self) -> None:

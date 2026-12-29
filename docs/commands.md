@@ -203,7 +203,7 @@ Vypne automatické timery na aktuálním serveru.
 
 ### `/eventy-uklid`
 
-Změní počet dní, po kterých se v timerovém kanálu mažou staré nepřipnuté zprávy.
+Změní počet dní, po kterých se mažou staré timerové zprávy evidované botem. Běžné zprávy členů zůstávají zachované.
 
 ```text
 /eventy-uklid dny:3
